@@ -6,7 +6,19 @@
 
 双击 `围棋人机对战.exe` 即可。依赖系统自带的 .NET Framework 4.x（Win10 / Win11 默认自带，无需安装任何东西）。
 
-## 本轮改动（2026-12-22 第十五版 · v2.7 打赏支持 ETH 主网 USDC / USDT）
+## 本轮改动（2026-12-22 第十六版 · v2.8 打赏只留数字货币，ETH / ARB / BNB 三链）
+
+| 你要的 | 现在的做法 |
+| --- | --- |
+| 捐款方式仅支持数字货币，其它暂不显示 | `DonateForm.cs` 重写：删掉收款码 PicBox 与「收款码放在项目主页」占位、删掉项目链接 LinkLabel，以及 `FindPic` / `FindLink` / `ShortUrl` / `LoadNoLock` 四个辅助方法。窗口从 620×700 缩到 **620×546**，只剩数字货币一套入口。 |
+| 支持 USDT / USDC × ETH / ARB / BNB | 新增 `Kinds` 数组六项（`USDT · ETH`、`USDC · ETH`、`USDT · ARB`、`USDC · ARB`、`USDT · BNB`、`USDC · BNB`），按 2 行 × 3 列排成浅底标签（160×26，间距 10）。上方一行说明「Ethereum、Arbitrum、BNB Chain 三条链通用，地址就下面这一个」。 |
+| 地址 | 三条链同一个地址 `0x7B2cC9257BD2cEC8D19ED577FAC69BAab56d1B29`，只读地址框（Consolas 9.5pt）＋「复制地址」按钮（点后变「已复制」1.6 秒）。地址框 `TabStop = false`，打开时不会被自动全选成蓝底。 |
+| 防转错 | 两行灰字警示：「只转 USDT 或 USDC，网络三选一：ERC20 / Arbitrum One / BNB Chain。」「币种选错、链选错，钱都找不回来。」 |
+| 作者能换地址 | 仍走 `FindCryptoAddr()`：读 exe 同目录或 `%APPDATA%\GoApp` 下的 `donate_crypto.txt` 第一行，没有就用内置默认地址。 |
+| 实测 | 主程序 exe 110,080 字节（v2.7 为 112,128，少 2 KB 全是删掉的码图/链接代码）。截图 `v28-B-打赏窗单独.png`（626×581）：六个标签整齐、警示两行不裁切、底部按钮不重叠。 |
+| 文档同步 | README 与 README.en 的「打赏支持 / Support the project」整章改写为「只收数字货币 + 三链一地址」表格，删掉收款码与链接说明；使用手册第十二章改成「支持哪几种」六行清单，第十七章同步；`AboutForm` 版本 v2.8；`src_boot/Boot.cs` 的 `AppVersion` 改 `2.8.0`（解压目录 `app-2.8.0`）；下载表改 `weiqi-ai-v2.8-single.exe`。 |
+
+## 上一轮改动（2026-12-22 第十五版 · v2.7 打赏支持 ETH 主网 USDC / USDT）
 
 | 你要的 | 现在的做法 |
 | --- | --- |

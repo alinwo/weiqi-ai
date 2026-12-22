@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 # 用法：powershell -File tools\make_single.ps1
 $proj  = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $csc   = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
-$ver   = '2.7.0'
+$ver   = '2.8.0'
 $mainExe = Join-Path $proj '围棋人机对战.exe'
 $stage = Join-Path $proj 'build\payload'
 $zip   = Join-Path $proj 'build\payload.zip'

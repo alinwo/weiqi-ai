@@ -104,30 +104,32 @@ open source license. See [LICENSE](LICENSE).
 
 ## Support the project
 
-Every feature is free; you never have to pay anything. If you enjoy it and want to buy me a coffee:
+Every feature is free; you never have to pay anything.
 
-👉 **https://github.com/alinwo/weiqi-ai**
+There is an orange "buy me a coffee" button in the top-right corner of the main window.
+**Crypto only for now** — payment QR codes and payment links are not shown.
 
-There is an orange "buy me a coffee" button in the top-right corner of the main window —
-its dialog shows a payment QR code, a link, and a crypto address. Ignoring it changes nothing.
+### Accepted
 
-### Crypto
+| Token | Network |
+| --- | --- |
+| USDT / USDC | Ethereum (ERC20) |
+| USDT / USDC | Arbitrum One (ARB) |
+| USDT / USDC | BNB Chain (BNB) |
 
-**USDC / USDT on Ethereum mainnet (ERC20)** — use the "copy address" button in the dialog:
+All three networks share the same address — use the "copy address" button in the dialog:
 
 ```
 0x7B2cC9257BD2cEC8D19ED577FAC69BAab56d1B29
 ```
 
-> ⚠️ Ethereum mainnet only. Do **not** send via BSC, Tron (TRC20), Solana or any other chain —
-> funds sent on a wrong chain cannot be recovered.
+> ⚠️ Send **USDT or USDC only**, and pick one of the three networks above.
+> A wrong token or a wrong chain (e.g. Tron, Solana) cannot be recovered.
 
-### Use your own payment channel (when redistributing)
+### Use your own address (when redistributing)
 
-- drop `donate.png` (or `.jpg`) next to the exe — the dialog will show it;
-- or put a `http` URL on the first line of `donate.txt` — it becomes a clickable link;
-- or put your wallet address on the first line of `donate_crypto.txt` to override the default;
-- with none present, the dialog falls back to the project page and the address above.
+- put your wallet address on the first line of `donate_crypto.txt` next to the exe to override the default;
+- otherwise the address above is shown.
 
 A ⭐ Star on GitHub helps too.
 
@@ -138,4 +140,4 @@ See [第三方说明.txt](第三方说明.txt).
 
 ---
 
-Version **v2.7** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)
+Version **v2.8** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)
