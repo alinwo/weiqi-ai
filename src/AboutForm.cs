@@ -28,7 +28,7 @@ namespace GoApp
             Controls.Add(title);
 
             Label ver = new Label();
-            ver.Text = "v2.6　单机围棋 AI 陪练 · Windows";
+            ver.Text = "v2.7　单机围棋 AI 陪练 · Windows";
             ver.ForeColor = Color.FromArgb(120, 112, 100);
             ver.SetBounds(26, 56, 380, 20);
             Controls.Add(ver);

@@ -17,7 +17,7 @@ namespace WeiqiAI.Boot
     /// </summary>
     static class Boot
     {
-        private const string AppVersion = "2.6.0";
+        private const string AppVersion = "2.7.0";
         private const string PayloadRes = "payload.zip";
 
         private static volatile string err;

@@ -109,13 +109,25 @@ Every feature is free; you never have to pay anything. If you enjoy it and want 
 👉 **https://github.com/alinwo/weiqi-ai**
 
 There is an orange "buy me a coffee" button in the top-right corner of the main window —
-its dialog shows a payment QR code or a link. Ignoring it changes nothing.
+its dialog shows a payment QR code, a link, and a crypto address. Ignoring it changes nothing.
 
-To use your own QR code (useful when redistributing):
+### Crypto
+
+**USDC / USDT on Ethereum mainnet (ERC20)** — use the "copy address" button in the dialog:
+
+```
+0x7B2cC9257BD2cEC8D19ED577FAC69BAab56d1B29
+```
+
+> ⚠️ Ethereum mainnet only. Do **not** send via BSC, Tron (TRC20), Solana or any other chain —
+> funds sent on a wrong chain cannot be recovered.
+
+### Use your own payment channel (when redistributing)
 
 - drop `donate.png` (or `.jpg`) next to the exe — the dialog will show it;
 - or put a `http` URL on the first line of `donate.txt` — it becomes a clickable link;
-- with neither present, the dialog falls back to the project page.
+- or put your wallet address on the first line of `donate_crypto.txt` to override the default;
+- with none present, the dialog falls back to the project page and the address above.
 
 A ⭐ Star on GitHub helps too.
 
@@ -126,4 +138,4 @@ See [第三方说明.txt](第三方说明.txt).
 
 ---
 
-Version **v2.6** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)
+Version **v2.7** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)
