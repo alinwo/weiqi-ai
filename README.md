@@ -58,7 +58,6 @@ Grab the latest build from [Releases](https://github.com/alinwo/weiqi-ai/release
 | File | Size | Contents |
 | --- | --- | --- |
 | `weiqi-ai-v2.9-single.exe` | ~102 MB | **Single-file build (recommended)** — one exe with KataGo, weights, sounds, avatars |
-| `weiqi-ai-v2.5-lite.zip` | ~4 MB | Lite package: binary + sounds + avatars, built-in engine only |
 
 The single-file build needs no unzipping: just double-click it. On first run it prepares its
 components in `%LOCALAPPDATA%\WeiqiAI` (~5 s, progress bar shown); ratings and settings live in
