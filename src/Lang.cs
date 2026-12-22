@@ -124,7 +124,7 @@ namespace GoApp
         {
             // ---------------- 主界面 ----------------
             A("围棋人机对战", "Weiqi vs AI", "囲碁 対AI", "바둑 vs AI");
-            A("难度", "Level", "難易度", "난도");
+            A("难度", "Level", "難度", "난도");
             A("入门", "Novice", "入門", "입문");
             A("初级", "Easy", "初級", "초급");
             A("中级", "Medium", "中級", "중급");
@@ -138,7 +138,7 @@ namespace GoApp
             A("贴目", "Komi", "コミ", "덤");
             A("让子", "Stones", "置石", "접바둑");
             A("新 局", "New", "新規", "새 판");
-            A("请喝咖啡", "Buy coffee", "コーヒー", "커피 한 잔");
+            A("请喝咖啡", "Buy coffee", "カンパ", "커피 한 잔");
             A("停一手", "Pass", "パス", "패스");
             A("悔 棋", "Undo", "待った", "무르기");
             A("数 子", "Score", "地合計", "집계산");
@@ -492,8 +492,8 @@ namespace GoApp
             A("请我喝一杯咖啡", "Buy me a coffee", "コーヒーをおごってください", "커피 한 잔 사주세요");
             A("这程序只有我一个人在写：AI 引擎、天梯、形象、特效、音效。\r\n全部功能免费开放，没有激活码，也不限档位和皮肤。\r\n下得开心时，转点 USDT / USDC 请我喝咖啡，金额随意。",
                 "One person writes all of this: the AI engine, ladder, avatars, effects, sounds.\r\nEvery feature is free — no activation code, no level or skin limits.\r\nIf you enjoy it, send a little USDT / USDC. Any amount.",
-                "このアプリは一人で作っています：AI エンジン、天梯、キャラ、演出、効果音。\r\n全機能無料、認証コードなし、段階や盤色の制限もありません。\r\n楽しめたら USDT / USDC でコーヒーをごちそうしてください。",
-                "이 프로그램은 혼자 만듭니다: AI 엔진, 레더, 캐릭터, 효과, 사운드.\r\n모든 기능 무료, 인증 코드 없음, 단계·테마 제한 없음.\r\n재미있게 두셨다면 USDT / USDC로 커피 한 잔 부탁드립니다.");
+                "このアプリは一人で作っています。\r\nAI エンジン、レーティング、キャラ、効果音。\r\n全機能無料、気が向いたら USDT / USDC でコーヒーを。",
+                "이 프로그램은 혼자 만듭니다.\r\nAI 엔진, 레이팅, 캐릭터, 효과음.\r\n모든 기능 무료, USDT / USDC로 커피 한 잔 부탁드립니다.");
             A("打赏方式：USDT / USDC", "Support: USDT / USDC", "支援：USDT / USDC", "후원: USDT / USDC");
             A("Ethereum、Arbitrum、BNB Chain 三条链通用，地址就下面这一个",
                 "One address works on Ethereum, Arbitrum and BNB Chain",
@@ -509,7 +509,7 @@ namespace GoApp
                 "Free forever, donated or not · a GitHub star helps too",
                 "寄付なしでも全機能使えます · GitHub の Star も励みになります",
                 "후원 없이도 모든 기능 사용 · GitHub Star도 큰 힘이 됩니다");
-            A("先不捐，去下棋", "Not now, let's play", "今はしない", "나중에, 대국하기");
+            A("先不捐，去下棋", "Not now", "今はしない", "나중에, 대국하기");
             A("{0} 盘", "{0}", "{0} 局", "{0}판");
             A("{0} 档", "Lv {0}", "第{0}級", "{0}급");
             A("现在是 {0} 档 · 慢慢来", "Now level {0} · take it easy", "現在は第{0}級 · ゆっくり", "현재 {0}급 · 천천히");

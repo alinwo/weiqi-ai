@@ -14,7 +14,7 @@
 **4 言語の UI**：中文 / English / 日本語 / 한국어。メイン画面からいつでも切り替えられ、
 初回起動時は Windows の言語に合わせます（非対応の言語なら英語）。
 
-![メイン画面](screenshots/01-main.png)
+![メイン画面](screenshots/ja/01-main.png)
 
 ## これは何か
 
@@ -48,7 +48,7 @@
 
 | 置き石 | レーティング結果 |
 | --- | --- |
-| ![置き石](screenshots/02-handicap.png) | ![レーティング](screenshots/03-ladder.png) |
+| ![置き石](screenshots/ja/02-handicap.png) | ![レーティング](screenshots/ja/03-ladder.png) |
 
 ## ダウンロード
 
@@ -86,7 +86,7 @@
 
 | 支援の窓 | バージョン情報 |
 | --- | --- |
-| ![支援](screenshots/04-donate.png) | ![情報](screenshots/05-about.png) |
+| ![支援](screenshots/ja/04-donate.png) | ![情報](screenshots/ja/05-about.png) |
 
 ## ソースからビルド
 

@@ -8,7 +8,7 @@
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-![主界面](screenshots/01-main.png)
+![主界面](screenshots/zh/01-main.png)
 
 ## 它是什么
 
@@ -40,7 +40,7 @@
 
 | 让子 | 天梯结算 |
 | --- | --- |
-| ![让子](screenshots/02-handicap.png) | ![天梯](screenshots/03-ladder.png) |
+| ![让子](screenshots/zh/02-handicap.png) | ![天梯](screenshots/zh/03-ladder.png) |
 
 ## 下载
 
@@ -67,7 +67,7 @@
 
 | 打赏入口 | 关于窗口 |
 | --- | --- |
-| ![打赏](screenshots/04-donate.png) | ![关于](screenshots/05-about.png) |
+| ![打赏](screenshots/zh/04-donate.png) | ![关于](screenshots/zh/05-about.png) |
 
 ## 从源码编译
 

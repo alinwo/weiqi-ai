@@ -15,7 +15,7 @@ neural net weights, all sounds and avatars. On first launch it unpacks them to y
 time. On first launch the program follows your Windows language and falls back to English for
 anything unsupported.
 
-![Main window](screenshots/01-main.png)
+![Main window](screenshots/en/01-main.png)
 
 ## What it is
 
@@ -49,7 +49,7 @@ watched online. Also works well as a first opponent for kids — full games, no 
 
 | Handicap | Ladder result |
 | --- | --- |
-| ![Handicap](screenshots/02-handicap.png) | ![Ladder](screenshots/03-ladder.png) |
+| ![Handicap](screenshots/en/02-handicap.png) | ![Ladder](screenshots/en/03-ladder.png) |
 
 ## Download
 
@@ -85,7 +85,7 @@ Full manual (komi, handicap, ladder, FAQ) — in Chinese — is in [使用手册
 
 | Donation window | About |
 | --- | --- |
-| ![Donate](screenshots/04-donate.png) | ![About](screenshots/05-about.png) |
+| ![Donate](screenshots/en/04-donate.png) | ![About](screenshots/en/05-about.png) |
 
 ## Build from source
 

@@ -134,7 +134,7 @@ namespace GoApp
 
             Button btnClose = new Button();
             btnClose.Text = Lang.T("先不捐，去下棋");
-            btnClose.SetBounds(ClientSize.Width - 156, ClientSize.Height - 54, 140, 34);
+            btnClose.SetBounds(ClientSize.Width - 180, ClientSize.Height - 54, 164, 34);
             btnClose.Click += delegate
             {
                 Audio.Play("click");

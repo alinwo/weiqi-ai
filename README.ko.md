@@ -14,7 +14,7 @@
 **4개 언어 UI**: 中文 / English / 日本語 / 한국어. 메인 화면에서 언제든 바꿀 수 있고,
 첫 실행 때는 Windows 언어를 따르며 지원하지 않는 언어라면 영어로 시작합니다.
 
-![메인 화면](screenshots/01-main.png)
+![메인 화면](screenshots/ko/01-main.png)
 
 ## 무엇인가
 
@@ -48,7 +48,7 @@
 
 | 접바둑 | 레이팅 결과 |
 | --- | --- |
-| ![접바둑](screenshots/02-handicap.png) | ![레이팅](screenshots/03-ladder.png) |
+| ![접바둑](screenshots/ko/02-handicap.png) | ![레이팅](screenshots/ko/03-ladder.png) |
 
 ## 다운로드
 
@@ -85,7 +85,7 @@
 
 | 후원 창 | 정보 창 |
 | --- | --- |
-| ![후원](screenshots/04-donate.png) | ![정보](screenshots/05-about.png) |
+| ![후원](screenshots/ko/04-donate.png) | ![정보](screenshots/ko/05-about.png) |
 
 ## 소스에서 빌드
 
