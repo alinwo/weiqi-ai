@@ -123,12 +123,12 @@ namespace GoApp
             {
                 string s = lp.ToString();
                 g.DrawString(s, fv, bv, 168, 2);
-                g.DrawString("天梯分", fl, bl, 170, 34);
+                g.DrawString(Lang.T("天梯分"), fl, bl, 170, 34);
 
                 int rank = Profile.RankOf(lp);
-                string rs = string.Format("第 {0:N0} 名", rank);
+                string rs = Lang.F("第 {0:N0} 名", rank);
                 g.DrawString(rs, fr, bv, 250, 8);
-                g.DrawString(string.Format("/ 100,000 人 · 前 {0}%", Math.Max(1, (int)Math.Round(rank / 1000.0))),
+                g.DrawString(Lang.F("/ 100,000 人 · 前 {0}%", Math.Max(1, (int)Math.Round(rank / 1000.0))),
                     fl, bl, 252, 34);
             }
 
@@ -160,9 +160,9 @@ namespace GoApp
             {
                 string hint;
                 if (tier >= Profile.TierNames.Length - 1)
-                    hint = "已经是最高段位，继续往上冲分";
+                    hint = Lang.T("已经是最高段位，继续往上冲分");
                 else
-                    hint = string.Format("距「{0}」还差 {1} 分", Profile.TierNames[tier + 1], Math.Max(0, hi - lp));
+                    hint = Lang.F("距「{0}」还差 {1} 分", Profile.TierNames[tier + 1], Math.Max(0, hi - lp));
                 g.DrawString(hint, fl, bl, 432, 8);
             }
 
@@ -188,7 +188,7 @@ namespace GoApp
                 }
                 using (SolidBrush bl = new SolidBrush(Color.FromArgb(160, 138, 116)))
                 {
-                    string pk = "最高 " + peak + " 分";
+                    string pk = Lang.F("最高 {0} 分", peak);
                     SizeF sz = g.MeasureString(pk, fl);
                     g.DrawString(pk, fl, bl, Width - 24 - sz.Width, 34);
                 }

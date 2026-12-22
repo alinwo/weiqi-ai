@@ -38,6 +38,9 @@ namespace GoApp
         public MsgForm(string avatar, string title, string text, bool yesNo, string okText, string cancelText)
         {
             avatarName = avatar;
+            // 全套文案走多语言：调用处照旧传中文原文即可
+            title = Lang.T(title);
+            text = Lang.T(text);
             head = title;
 
             Text = title;
@@ -69,7 +72,7 @@ namespace GoApp
             Controls.Add(lbl);
 
             Button b1 = new Button();
-            b1.Text = okText != null ? okText : (yesNo ? "好的，接着下" : "知道了");
+            b1.Text = okText != null ? Lang.T(okText) : (yesNo ? Lang.T("好的，接着下") : Lang.T("知道了"));
             b1.SetBounds(ClientSize.Width - 116, h - 54, 100, 34);
             b1.DialogResult = yesNo ? DialogResult.Yes : DialogResult.OK;
             Controls.Add(b1);
@@ -77,7 +80,7 @@ namespace GoApp
             if (yesNo)
             {
                 Button b2 = new Button();
-                b2.Text = cancelText != null ? cancelText : "先不用";
+                b2.Text = cancelText != null ? Lang.T(cancelText) : Lang.T("先不用");
                 b2.SetBounds(ClientSize.Width - 224, h - 54, 100, 34);
                 b2.DialogResult = DialogResult.No;
                 Controls.Add(b2);

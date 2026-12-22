@@ -41,6 +41,7 @@ watched online. Also works well as a first opponent for kids — full games, no 
 | Auto-resume | Unfinished games are saved and restored next launch |
 | Cartoon avatars | Every dialog has a hand-drawn character (assets in `avatar/`) |
 | No restrictions | No activation code, no locked features, no move or time limits |
+| 4 UI languages | 中文 / English / 日本語 / 한국어, switchable from the main window; first launch follows the system language (English if unsupported) |
 
 | Handicap | Ladder result |
 | --- | --- |
@@ -52,7 +53,7 @@ Grab the latest build from [Releases](https://github.com/alinwo/weiqi-ai/release
 
 | File | Size | Contents |
 | --- | --- | --- |
-| `weiqi-ai-v2.6-single.exe` | ~102 MB | **Single-file build (recommended)** — one exe with KataGo, weights, sounds, avatars |
+| `weiqi-ai-v2.9-single.exe` | ~102 MB | **Single-file build (recommended)** — one exe with KataGo, weights, sounds, avatars |
 | `weiqi-ai-v2.5-lite.zip` | ~4 MB | Lite package: binary + sounds + avatars, built-in engine only |
 
 The single-file build needs no unzipping: just double-click it. On first run it prepares its
@@ -140,4 +141,4 @@ See [第三方说明.txt](第三方说明.txt).
 
 ---
 
-Version **v2.8** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)
+Version **v2.9** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)

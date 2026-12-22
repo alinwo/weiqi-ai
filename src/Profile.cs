@@ -26,22 +26,39 @@ namespace GoApp
         public const int MaxLevel = 10;
         public const int BadgeCount = 12;
 
-        public static readonly string[] LevelNames = {
+        private static readonly string[] LevelZh = {
             "入门", "10 级", "9 级", "8 级", "7 级", "6 级",
             "5 级", "4 级", "3 级", "2 级", "初段"
         };
 
-        public static readonly string[] BadgeNames = {
+        private static readonly string[] BadgeZh = {
             "首胜", "三连胜", "五连胜", "赢过 5 档", "赢过 8 档", "赢过 10 档",
             "下满 10 盘", "下满 50 盘", "下满 100 盘", "提子 50", "零封对手", "升到初段"
         };
 
-        public static readonly string[] BadgeNotes = {
+        private static readonly string[] BadgeNoteZh = {
             "赢下第一盘", "连赢 3 盘", "连赢 5 盘",
             "在 5 档以上赢一盘", "在 8 档以上赢一盘", "在 10 档赢一盘",
             "累计下满 10 盘", "累计下满 50 盘", "累计下满 100 盘",
             "累计提子 50 颗", "对手一颗子都没提到", "段位升到初段"
         };
+
+        private static readonly string[] TierZh = {
+            "木牌", "青铜", "白银", "黄金", "铂金", "钻石", "大师", "王者"
+        };
+
+        /// <summary>按当前语言输出段位名（调用处写法不变，切换语言即时生效）。</summary>
+        public static string[] LevelNames { get { return Tr(LevelZh); } }
+        public static string[] BadgeNames { get { return Tr(BadgeZh); } }
+        public static string[] BadgeNotes { get { return Tr(BadgeNoteZh); } }
+        public static string[] TierNames { get { return Tr(TierZh); } }
+
+        private static string[] Tr(string[] zh)
+        {
+            string[] r = new string[zh.Length];
+            for (int i = 0; i < zh.Length; i++) r[i] = Lang.T(zh[i]);
+            return r;
+        }
 
         public int Stars;
         public int Games;
@@ -58,9 +75,6 @@ namespace GoApp
         public int PeakLp = 1000; // 历史最高天梯分
 
         // ---------- 天梯（按天梯分划段位、算排名） ----------
-        public static readonly string[] TierNames = {
-            "木牌", "青铜", "白银", "黄金", "铂金", "钻石", "大师", "王者"
-        };
         private static readonly int[] TierMin = { 0, 900, 1100, 1300, 1500, 1700, 1900, 2100 };
 
         public static int TierIndex(int lp)

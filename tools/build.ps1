@@ -7,7 +7,7 @@ $cs = @(
   'src\Program.cs','src\MainForm.cs','src\GoBoard.cs','src\Handicap.cs','src\BoardPanel.cs',
   'src\AiEngine.cs','src\Audio.cs','src\GtpEngine.cs',
   'src\AboutForm.cs','src\Profile.cs','src\BadgeForm.cs','src\Avatar.cs','src\MsgForm.cs',
-  'src\LadderPanel.cs','src\DonateForm.cs'
+  'src\LadderPanel.cs','src\DonateForm.cs','src\Lang.cs'
 )
 $args1 = @('/nologo','/target:winexe','/codepage:65001',
   '/win32manifest:src\app.manifest','/out:围棋人机对战.exe',

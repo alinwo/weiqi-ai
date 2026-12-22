@@ -17,7 +17,7 @@ namespace GoApp
             p = prof;
             hist = Profile.RecentHistory(8);
 
-            Text = "我的战绩";
+            Text = Lang.T("我的战绩");
             ClientSize = new Size(720, 556);
             StartPosition = FormStartPosition.CenterParent;
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -32,7 +32,7 @@ namespace GoApp
             Controls.Add(canvas);
 
             Button ok = new Button();
-            ok.Text = "关 闭";
+            ok.Text = Lang.T("关 闭");
             ok.SetBounds(608, 510, 92, 32);
             ok.Click += new EventHandler(delegate { Close(); });
             Controls.Add(ok);
@@ -70,8 +70,8 @@ namespace GoApp
                 using (SolidBrush bt = new SolidBrush(Color.FromArgb(38, 34, 28)))
                 using (SolidBrush bs = new SolidBrush(Color.FromArgb(130, 120, 106)))
                 {
-                    g.DrawString("我的战绩", ft, bt, 24, 12);
-                    g.DrawString("星星、段位、徽章都存在本机，可随时备份", fs, bs, 25, 48);
+                    g.DrawString(Lang.T("我的战绩"), ft, bt, 24, 12);
+                    g.DrawString(Lang.T("星星、段位、徽章都存在本机，可随时备份"), fs, bs, 25, 48);
                 }
 
                 // ---- 段位卡 ----
@@ -85,11 +85,11 @@ namespace GoApp
                 using (SolidBrush b2 = new SolidBrush(Color.FromArgb(150, 138, 120)))
                 {
                     g.DrawString(p.LevelName, fn, b1, 142, 92);
-                    string line2 = string.Format("总 ★{0}　本段 {1}/{2}", p.Stars, p.StarInLevel, Profile.StarsPerLevel);
+                    string line2 = Lang.F("总 ★{0}　本段 {1}/{2}", p.Stars, p.StarInLevel, Profile.StarsPerLevel);
                     g.DrawString(line2, f3, b2, 144, 124);
                     string line3 = p.LevelIndex >= Profile.MaxLevel
-                        ? "已是最高段位，继续赢继续攒星"
-                        : string.Format("再赢 {0} 盘升 {1}", p.NeedForNext, Profile.LevelNames[p.LevelIndex + 1]);
+                        ? Lang.T("已是最高段位，继续赢继续攒星")
+                        : Lang.F("再赢 {0} 盘升 {1}", p.NeedForNext, Profile.LevelNames[p.LevelIndex + 1]);
                     g.DrawString(line3, f3, b2, 144, 144);
                 }
                 DrawStarRow(g, new Rectangle(144, 164, 170, 20), p.StarInLevel, Profile.StarsPerLevel);
@@ -98,15 +98,15 @@ namespace GoApp
                 Rectangle grid = new Rectangle(24, 204, 306, 130);
                 RoundRect(g, grid, 10, Color.FromArgb(255, 253, 248), Color.FromArgb(226, 214, 192));
                 string[,] cells = new string[4, 2];
-                cells[0, 0] = "总盘数"; cells[0, 1] = p.Games.ToString();
-                cells[1, 0] = "赢 / 输"; cells[1, 1] = p.Wins + " / " + p.Losses;
-                cells[2, 0] = "胜率"; cells[2, 1] = string.Format("{0:0}%", p.WinRate);
-                cells[3, 0] = "最长连胜"; cells[3, 1] = p.BestStreak + " 盘";
+                cells[0, 0] = Lang.T("总盘数"); cells[0, 1] = p.Games.ToString();
+                cells[1, 0] = Lang.T("赢 / 输"); cells[1, 1] = p.Wins + " / " + p.Losses;
+                cells[2, 0] = Lang.T("胜率"); cells[2, 1] = string.Format("{0:0}%", p.WinRate);
+                cells[3, 0] = Lang.T("最长连胜"); cells[3, 1] = Lang.F("{0} 盘", p.BestStreak);
                 string[,] cells2 = new string[4, 2];
-                cells2[0, 0] = "当前连胜"; cells2[0, 1] = p.WinStreak + " 盘";
-                cells2[1, 0] = "赢过最高档"; cells2[1, 1] = p.BestLevel <= 0 ? "—" : p.BestLevel + " 档";
-                cells2[2, 0] = "累计手数"; cells2[2, 1] = p.Moves.ToString();
-                cells2[3, 0] = "徽章"; cells2[3, 1] = p.BadgeCountGot + " / " + Profile.BadgeCount;
+                cells2[0, 0] = Lang.T("当前连胜"); cells2[0, 1] = Lang.F("{0} 盘", p.WinStreak);
+                cells2[1, 0] = Lang.T("赢过最高档"); cells2[1, 1] = p.BestLevel <= 0 ? "—" : Lang.F("{0} 档", p.BestLevel);
+                cells2[2, 0] = Lang.T("累计手数"); cells2[2, 1] = p.Moves.ToString();
+                cells2[3, 0] = Lang.T("徽章"); cells2[3, 1] = p.BadgeCountGot + " / " + Profile.BadgeCount;
 
                 DrawGrid(g, grid, cells, 0);
                 DrawGrid(g, grid, cells2, 1);
@@ -119,14 +119,14 @@ namespace GoApp
                 using (SolidBrush bh = new SolidBrush(Color.FromArgb(60, 52, 40)))
                 using (SolidBrush br = new SolidBrush(Color.FromArgb(90, 84, 72)))
                 {
-                    g.DrawString("最近对局", fh, bh, 38, 352);
+                    g.DrawString(Lang.T("最近对局"), fh, bh, 38, 352);
                     if (hist.Count == 0)
                     {
-                        g.DrawString("还没有记录，下完一盘就会出现在这里", fr, br, 38, 380);
+                        g.DrawString(Lang.T("还没有记录，下完一盘就会出现在这里"), fr, br, 38, 380);
                     }
                     else
                     {
-                        g.DrawString("日期　　　　档　执　结果　差目　手数", fr, br, 38, 376);
+                        g.DrawString(Lang.T("日期　　　　档　执　结果　差目　手数"), fr, br, 38, 376);
                         int y = 394;
                         for (int i = hist.Count - 1; i >= 0 && y < 480; i--)
                         {
@@ -134,7 +134,7 @@ namespace GoApp
                             if (h.Length < 7) continue;
                             string d = h[0].Length >= 16 ? h[0].Substring(5, 11) : h[0];
                             string row = string.Format("{0}　{1,2}　{2}　{3}　{4,5}　{5,3}",
-                                d, h[1], h[2], h[3], h[4], h[5]);
+                                d, h[1], Lang.T(h[2]), Lang.T(h[3]), h[4], h[5]);
                             bool win = h[3] == "胜";
                             using (SolidBrush bw = new SolidBrush(win ? Color.FromArgb(178, 132, 40) : Color.FromArgb(120, 116, 110)))
                             {
@@ -149,7 +149,7 @@ namespace GoApp
                 using (Font fh = new Font("Microsoft YaHei", 10f, FontStyle.Bold))
                 using (SolidBrush bh = new SolidBrush(Color.FromArgb(60, 52, 40)))
                 {
-                    g.DrawString("徽章墙（" + p.BadgeCountGot + "/" + Profile.BadgeCount + "）", fh, bh, 350, 40);
+                    g.DrawString(Lang.F("徽章墙（{0}/{1}）", p.BadgeCountGot, Profile.BadgeCount), fh, bh, 350, 40);
                 }
                 for (int i = 0; i < Profile.BadgeCount; i++)
                 {
@@ -177,7 +177,7 @@ namespace GoApp
                     Rectangle rr = new Rectangle(r.X + 4, r.Y + 4, r.Width - 8, r.Height - 8);
                     g.DrawEllipse(pe, rr);
                 }
-                string txt = level >= 10 ? "初" : (10 - level).ToString();
+                string txt = level >= 10 ? Lang.T("初") : (10 - level).ToString();
                 using (Font f = new Font("Microsoft YaHei", level >= 10 ? 26f : 30f, FontStyle.Bold))
                 using (SolidBrush b = new SolidBrush(Color.FromArgb(250, 250, 252)))
                 using (SolidBrush sh = new SolidBrush(Color.FromArgb(90, 0, 0, 0)))
@@ -268,7 +268,7 @@ namespace GoApp
                     }
                     using (SolidBrush bo = new SolidBrush(got ? Color.FromArgb(150, 130, 96) : Color.FromArgb(196, 192, 184)))
                     {
-                        string note = got ? Profile.BadgeNotes[idx] : "未解锁";
+                        string note = got ? Profile.BadgeNotes[idx] : Lang.T("未解锁");
                         StringFormat sf = new StringFormat();
                         sf.Alignment = StringAlignment.Center;
                         RectangleF rf = new RectangleF(cell.X, cell.Y + 96, cell.Width, 34);
@@ -284,7 +284,7 @@ namespace GoApp
                     "10盘", "50盘", "100盘", "50子", "零封", "初段"
                 };
                 if (idx < 0 || idx >= g.Length) return "?";
-                return g[idx];
+                return Lang.T(g[idx]);
             }
 
             private static void RoundRect(Graphics g, Rectangle r, int rad, Color fill, Color edge)

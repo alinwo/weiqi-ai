@@ -29,6 +29,7 @@ namespace GoApp
         private StatusStrip statusStrip;
         private ToolStripStatusLabel lblInfo;
         private Panel panelTop;
+        private ComboBox cboLang;      // 界面语言：中文 / English / 日本語 / 한국어
 
         private GoBoard board = new GoBoard();
         private List<int[]> history = new List<int[]>();
@@ -95,12 +96,12 @@ namespace GoApp
 
             Label l1 = new Label();
             l1.Text = "难度";
-            l1.SetBounds(14, 14, 40, 22);
+            l1.SetBounds(10, 14, 50, 22);
             top.Controls.Add(l1);
 
             cboLevel = new ComboBox();
             cboLevel.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboLevel.SetBounds(56, 10, 130, 26);
+            cboLevel.SetBounds(62, 10, 130, 26);
             for (int i = 1; i <= 10; i++)
             {
                 string tag;
@@ -117,7 +118,7 @@ namespace GoApp
 
             cboColor = new ComboBox();
             cboColor.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboColor.SetBounds(192, 10, 128, 26);
+            cboColor.SetBounds(196, 10, 120, 26);
             cboColor.Items.Add("我执黑（先行）");
             cboColor.Items.Add("我执白（后行）");
             cboColor.SelectedIndex = 0;
@@ -126,14 +127,14 @@ namespace GoApp
             chkPro = new CheckBox();
             chkPro.Text = "职业模式";
             chkPro.AutoSize = false;
-            chkPro.SetBounds(326, 12, 104, 24);
+            chkPro.SetBounds(320, 12, 100, 24);
             chkPro.Checked = true;           // 默认就走职业模式（KataGo）
             top.Controls.Add(chkPro);
 
             // 贴目：0 ~ 50 目，0.5 目一档（0 = 让子局口径，7.5 = 中国规则常规）
             Label lk = new Label();
             lk.Text = "贴目";
-            lk.SetBounds(432, 14, 40, 22);
+            lk.SetBounds(424, 14, 50, 22);
             top.Controls.Add(lk);
 
             numKomi = new NumericUpDown();
@@ -142,7 +143,7 @@ namespace GoApp
             numKomi.Minimum = 0m;
             numKomi.Maximum = 50m;
             numKomi.Value = 7.5m;
-            numKomi.SetBounds(474, 10, 62, 26);
+            numKomi.SetBounds(476, 10, 58, 26);
             numKomi.TextAlign = HorizontalAlignment.Center;
             numKomi.ValueChanged += new EventHandler(OnKomiChanged);
             top.Controls.Add(numKomi);
@@ -150,7 +151,7 @@ namespace GoApp
             // 让子：0 = 不让子（黑先，贴 7.5）；2~9 = 黑方预置让子，白先、贴目默认 0
             Label lhLab = new Label();
             lhLab.Text = "让子";
-            lhLab.SetBounds(544, 14, 40, 22);
+            lhLab.SetBounds(538, 14, 72, 22);
             top.Controls.Add(lhLab);
 
             numHandicap = new NumericUpDown();
@@ -158,21 +159,21 @@ namespace GoApp
             numHandicap.Maximum = 9m;
             numHandicap.Increment = 1m;
             numHandicap.Value = 0m;
-            numHandicap.SetBounds(586, 10, 56, 26);
+            numHandicap.SetBounds(612, 10, 52, 26);
             numHandicap.TextAlign = HorizontalAlignment.Center;
             numHandicap.ValueChanged += new EventHandler(OnHandicapChanged);
             top.Controls.Add(numHandicap);
 
             btnNew = new Button();
             btnNew.Text = "新 局";
-            btnNew.SetBounds(700, 9, 96, 28);
+            btnNew.SetBounds(670, 9, 92, 28);
             btnNew.Click += new EventHandler(OnNewGame);
             top.Controls.Add(btnNew);
 
             // 打赏：主界面第一行最右，暖色常驻，不限版本
             btnDonate = new Button();
             btnDonate.Text = "请喝咖啡";
-            btnDonate.SetBounds(804, 9, 92, 28);
+            btnDonate.SetBounds(768, 9, 122, 28);
             btnDonate.FlatStyle = FlatStyle.Flat;
             btnDonate.FlatAppearance.BorderSize = 1;
             btnDonate.FlatAppearance.BorderColor = Color.FromArgb(216, 124, 32);
@@ -184,32 +185,32 @@ namespace GoApp
 
             btnPass = new Button();
             btnPass.Text = "停一手";
-            btnPass.SetBounds(14, 52, 86, 30);
+            btnPass.SetBounds(10, 52, 84, 30);
             btnPass.Click += new EventHandler(OnPass);
             top.Controls.Add(btnPass);
 
             btnUndo = new Button();
             btnUndo.Text = "悔 棋";
-            btnUndo.SetBounds(108, 52, 86, 30);
+            btnUndo.SetBounds(100, 52, 84, 30);
             btnUndo.Click += new EventHandler(OnUndo);
             top.Controls.Add(btnUndo);
 
             btnScore = new Button();
             btnScore.Text = "数 子";
-            btnScore.SetBounds(202, 52, 86, 30);
+            btnScore.SetBounds(190, 52, 84, 30);
             btnScore.Click += new EventHandler(OnScore);
             top.Controls.Add(btnScore);
 
             btnEnd = new Button();
             btnEnd.Text = "终 局";
-            btnEnd.SetBounds(296, 52, 86, 30);
+            btnEnd.SetBounds(280, 52, 84, 30);
             btnEnd.Click += new EventHandler(OnEndGame);
             top.Controls.Add(btnEnd);
 
             chkMusic = new CheckBox();
             chkMusic.Text = "音乐";
             chkMusic.AutoSize = false;
-            chkMusic.SetBounds(392, 55, 70, 24);
+            chkMusic.SetBounds(372, 55, 84, 24);
             chkMusic.Checked = true;
             chkMusic.CheckedChanged += new EventHandler(delegate
             {
@@ -220,7 +221,7 @@ namespace GoApp
             chkSfx = new CheckBox();
             chkSfx.Text = "音效";
             chkSfx.AutoSize = false;
-            chkSfx.SetBounds(466, 55, 70, 24);
+            chkSfx.SetBounds(462, 55, 84, 24);
             chkSfx.Checked = true;
             chkSfx.CheckedChanged += new EventHandler(delegate
             {
@@ -231,13 +232,13 @@ namespace GoApp
             // 皮肤：三套都可直接切
             Label ls = new Label();
             ls.Text = "皮肤";
-            ls.SetBounds(542, 57, 48, 22);
+            ls.SetBounds(554, 57, 44, 22);
             ls.AutoSize = false;
             top.Controls.Add(ls);
 
             cboSkin = new ComboBox();
             cboSkin.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboSkin.SetBounds(592, 52, 112, 26);
+            cboSkin.SetBounds(600, 52, 120, 26);
             foreach (BoardPanel.SkinDef sd in BoardPanel.Skins) cboSkin.Items.Add(sd.Name);
             cboSkin.SelectedIndex = 0;
             cboSkin.SelectedIndexChanged += new EventHandler(OnSkinChanged);
@@ -245,25 +246,35 @@ namespace GoApp
 
             btnAbout = new Button();
             btnAbout.Text = "关 于";
-            btnAbout.SetBounds(712, 52, 80, 30);
+            btnAbout.SetBounds(726, 52, 78, 30);
             btnAbout.Click += new EventHandler(OnAbout);
             top.Controls.Add(btnAbout);
 
             // 战绩与徽章墙
             btnStats = new Button();
             btnStats.Text = "战 绩";
-            btnStats.SetBounds(800, 52, 86, 30);
+            btnStats.SetBounds(810, 52, 80, 30);
             btnStats.Click += new EventHandler(OnStats);
             top.Controls.Add(btnStats);
 
             // 状态条独立占一整行，长文字（如「终局：黑胜 48.5 目（精算）」）不再被右侧控件压住
-            lblStatus = new Label();
-            lblStatus.SetBounds(14, 88, ClientSize.Width - 28, 26);
+            lblStatus = new LangLabel();
+            lblStatus.SetBounds(14, 88, ClientSize.Width - 28 - 124, 26);
             lblStatus.Text = "开始新局";
             lblStatus.AutoSize = false;
             lblStatus.TextAlign = ContentAlignment.MiddleLeft;
             lblStatus.ForeColor = Color.FromArgb(40, 40, 40);
             top.Controls.Add(lblStatus);
+
+            // 语言：放在状态行最右，切换后整个界面立即变
+            cboLang = new ComboBox();
+            cboLang.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboLang.SetBounds(ClientSize.Width - 124, 88, 110, 26);
+            cboLang.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            foreach (string n in Lang.Names) cboLang.Items.Add(n);
+            cboLang.SelectedIndex = Lang.Index;
+            cboLang.SelectedIndexChanged += new EventHandler(OnLangChanged);
+            top.Controls.Add(cboLang);
 
             boardPanel = new BoardPanel();
             boardPanel.Board = board;
@@ -275,7 +286,7 @@ namespace GoApp
 
             statusStrip = new StatusStrip();
             lblInfo = new ToolStripStatusLabel();
-            lblInfo.Text = string.Format("中国规则 · 贴目 {0:0.0} · 点击棋盘落子", komi);
+            lblInfo.Text = Lang.F("中国规则 · 贴目 {0:0.0} · 点击棋盘落子", komi);
             statusStrip.Items.Add(lblInfo);
             Controls.Add(statusStrip);
 
@@ -297,7 +308,8 @@ namespace GoApp
                     boardPanel.SetBounds(0, panelTop.Height, ClientSize.Width, h);
 
                     // 控件坐标固定（窗口最小宽 884，全部放得下），只有状态条和棋盘跟着窗口走
-                    if (lblStatus != null) lblStatus.SetBounds(14, 88, panelTop.Width - 28, 26);
+                    if (lblStatus != null) lblStatus.SetBounds(14, 88, panelTop.Width - 28 - 124, 26);
+                    if (cboLang != null) cboLang.SetBounds(panelTop.Width - 124, 88, 110, 26);
                 }
             });
 
@@ -336,7 +348,92 @@ namespace GoApp
                 if (!Program.AutoDonate) TryResume(saved);
                 if (Program.AutoDonate)
                     BeginInvoke(new Action(delegate { DonateForm.Open(this); }));
+                if (Program.AutoAbout)
+                    BeginInvoke(new Action(delegate { using (AboutForm f = new AboutForm()) f.ShowDialog(this); }));
+                if (Program.AutoStats)
+                    BeginInvoke(new Action(delegate { using (BadgeForm f = new BadgeForm(Profile.Load())) f.ShowDialog(this); }));
+                Relang();      // 首次显示前按当前语言统一刷一遍（系统语言决定，可在右上角改）
             });
+        }
+
+        // ================= 多语言 =================
+
+        /// <summary>状态行：写中文原文，按当前语言显示。</summary>
+        private void Say(string zh)
+        {
+            if (lblStatus != null) lblStatus.Text = zh;
+        }
+
+        /// <summary>状态行：带格式参数（{0}…）的句子。</summary>
+        private void SayF(string zhFormat, params object[] args)
+        {
+            if (lblStatus == null) return;
+            ((LangLabel)lblStatus).SetRaw(Lang.F(zhFormat, args));
+        }
+
+        /// <summary>重填三个下拉框的项（切换语言后要保持原来选中的那一项）。</summary>
+        private void FillCombos()
+        {
+            if (cboLevel != null)
+            {
+                int lv = cboLevel.SelectedIndex < 0 ? 4 : cboLevel.SelectedIndex;
+                cboLevel.BeginUpdate();
+                cboLevel.Items.Clear();
+                string[] tags = new string[] { "入门", "入门", "初级", "初级", "中级", "中级", "高级", "高级", "很强", "最强" };
+                for (int i = 1; i <= 10; i++) cboLevel.Items.Add(Lang.F("{0} 级档 · {1}", i, Lang.T(tags[i - 1])));
+                cboLevel.EndUpdate();
+                cboLevel.SelectedIndex = lv;
+            }
+            if (cboColor != null)
+            {
+                int cc = cboColor.SelectedIndex < 0 ? 0 : cboColor.SelectedIndex;
+                cboColor.Items.Clear();
+                cboColor.Items.Add(Lang.T("我执黑（先行）"));
+                cboColor.Items.Add(Lang.T("我执白（后行）"));
+                cboColor.SelectedIndex = cc;
+            }
+            if (cboSkin != null)
+            {
+                int sk = cboSkin.SelectedIndex < 0 ? 0 : cboSkin.SelectedIndex;
+                cboSkin.Items.Clear();
+                foreach (BoardPanel.SkinDef sd in BoardPanel.Skins) cboSkin.Items.Add(sd.Name);
+                cboSkin.SelectedIndex = sk;
+            }
+        }
+
+        /// <summary>把整个界面刷成当前语言（不重开程序、不清棋盘）。</summary>
+        private void Relang()
+        {
+            if (cboColor != null) cboColor.SelectedIndexChanged -= new EventHandler(OnColorChanged);
+            if (cboLevel != null) cboLevel.SelectedIndexChanged -= new EventHandler(OnLevelChanged);
+            if (cboSkin != null) cboSkin.SelectedIndexChanged -= new EventHandler(OnSkinChanged);
+            try
+            {
+                Lang.Apply(this);
+                FillCombos();
+                if (lblStatus != null) ((LangLabel)lblStatus).Retranslate();
+                if (ladder != null) ladder.Invalidate();
+                if (boardPanel != null) boardPanel.Invalidate();
+                if (cboLang != null && cboLang.SelectedIndex != Lang.Index) cboLang.SelectedIndex = Lang.Index;
+                if (lblInfo != null && board != null) UpdateInfo();
+                UpdateTitle();
+            }
+            finally
+            {
+                if (cboColor != null) cboColor.SelectedIndexChanged += new EventHandler(OnColorChanged);
+                if (cboLevel != null) cboLevel.SelectedIndexChanged += new EventHandler(OnLevelChanged);
+                if (cboSkin != null) cboSkin.SelectedIndexChanged += new EventHandler(OnSkinChanged);
+            }
+        }
+
+        private void OnLangChanged(object sender, EventArgs e)
+        {
+            int i = cboLang.SelectedIndex;
+            if (i < 0 || i == Lang.Index) return;
+            Lang.Index = i;
+            Lang.Save();
+            Audio.Play("click");
+            Relang();
         }
 
         private bool inProSwitch;
@@ -377,7 +474,7 @@ namespace GoApp
             int idx = cboSkin.SelectedIndex;
             if (idx < 0) return;
             boardPanel.Skin = idx;
-            if (lblStatus != null) lblStatus.Text = "当前皮肤：" + BoardPanel.Skins[idx].Name;
+            SayF("当前皮肤：{0}", BoardPanel.Skins[idx].Name);
         }
 
         private void OnAbout(object sender, EventArgs e)
@@ -406,7 +503,7 @@ namespace GoApp
             komi = (double)numKomi.Value;
             SetGtpKomi();
             UpdateInfo();
-            lblStatus.Text = string.Format("贴目已设为 {0:0.0} 目（数子与终局都按此计算）", komi);
+            SayF("贴目已设为 {0:0.0} 目（数子与终局都按此计算）", komi);
         }
 
         /// <summary>把当前贴目写给 KataGo（数值用 invariant 格式，避免小数点变逗号）。</summary>
@@ -452,9 +549,8 @@ namespace GoApp
                 NewGame();
                 return;
             }
-            lblStatus.Text = n >= 2
-                ? string.Format("已选让 {0} 子：点「新 局」开局（黑方预置 {0} 子，白先，贴 0 目）", n)
-                : "已改为不让子：点「新 局」开局（黑先，贴 7.5 目）";
+            if (n >= 2) SayF("已选让 {0} 子：点「新 局」开局（黑方预置 {0} 子，白先，贴 0 目）", n);
+            else Say("已改为不让子：点「新 局」开局（黑先，贴 7.5 目）");
         }
 
         private void OnNewGame(object sender, EventArgs e)
@@ -485,9 +581,8 @@ namespace GoApp
             gameOver = false;
             lastHumanClick = DateTime.MinValue;   // 新局允许马上落子
             btnEnd.Enabled = true;
-            lblStatus.Text = (handicap >= 2 ? string.Format("让 {0} 子开局（黑预置，白先，贴 0）· ", handicap) : "")
-                + "新局开始";
-            boardPanel.HideResult();
+            Say((handicap >= 2 ? Lang.F("让 {0} 子开局（黑预置，白先，贴 0）· ", handicap) : "")
+                + Lang.T("新局开始"));            boardPanel.HideResult();
             boardPanel.ClearFx();
             HideMarks();
             settled = false;
@@ -561,17 +656,17 @@ namespace GoApp
 
                 if (!File.Exists(exe))
                 {
-                    if (!silent) MsgForm.Ask(this, "sorry", "职业模式未配置", "找不到 KataGo 主程序：\n" + exe + "\n\n请检查 katago.txt 第 1 行。", false);
+                    if (!silent) MsgForm.Ask(this, "sorry", "职业模式未配置", Lang.T("找不到 KataGo 主程序：\n") + exe + Lang.T("\n\n请检查 katago.txt 第 1 行。"), false);
                     return false;
                 }
                 if (!File.Exists(model))
                 {
-                    if (!silent) MsgForm.Ask(this, "sorry", "职业模式未配置", "找不到模型文件：\n" + model + "\n\n请检查 katago.txt 第 2 行。", false);
+                    if (!silent) MsgForm.Ask(this, "sorry", "职业模式未配置", Lang.T("找不到模型文件：\n") + model + Lang.T("\n\n请检查 katago.txt 第 2 行。"), false);
                     return false;
                 }
                 if (!File.Exists(conf))
                 {
-                    if (!silent) MsgForm.Ask(this, "sorry", "职业模式未配置", "找不到配置文件：\n" + conf + "\n\n请检查 katago.txt 第 3 行。", false);
+                    if (!silent) MsgForm.Ask(this, "sorry", "职业模式未配置", Lang.T("找不到配置文件：\n") + conf + Lang.T("\n\n请检查 katago.txt 第 3 行。"), false);
                     return false;
                 }
 
@@ -764,15 +859,15 @@ namespace GoApp
                 return;
             }
             string result;
-            if (Math.Abs(d) < 0.01) result = "和棋";
-            else if (d > 0) result = string.Format("黑胜 {0:0.0} 目", d);
-            else result = string.Format("白胜 {0:0.0} 目", -d);
+            if (Math.Abs(d) < 0.01) result = Lang.T("和棋");
+            else if (d > 0) result = Lang.F("黑胜 {0:0.0} 目", d);
+            else result = Lang.F("白胜 {0:0.0} 目", -d);
 
             int[] om; bool[] dm;
             BuildMaps(board, own, out om, out dm);
             ShowMarks(om, dm, true);
 
-            lblStatus.Text = string.Format("{0}：{1}（精算）", (endGame || gameOver) ? "终局" : "形势", result);
+            SayF("{0}：{1}（精算）", (endGame || gameOver) ? Lang.T("终局") : Lang.T("形势"), result);
             bool iWin = (humanColor == 1 && d > 0) || (humanColor == 2 && d < 0);
 
             if (endGame || gameOver)
@@ -785,7 +880,7 @@ namespace GoApp
             {
                 Audio.Play("click");
                 MsgForm.Ask(this, "think", "形势判断",
-                    string.Format("KataGo 精算结果：{0}\n（引擎自行判定死子与地，结果与终局一致；贴目 {1}）\n\n棋盘上：黑方块 = 黑地，白方块 = 白地，红叉 = 死子。",
+                    Lang.F("KataGo 精算结果：{0}\n（引擎自行判定死子与地，结果与终局一致；贴目 {1}）\n\n棋盘上：黑方块 = 黑地，白方块 = 白地，红叉 = 死子。",
                         result, komi),
                     false);
             }
@@ -796,8 +891,8 @@ namespace GoApp
             boardPanel.SetMarks(ownerMap, deadMap);
             if (lblInfo != null)
                 lblInfo.Text = byEngine
-                    ? "■ 黑地　□ 白地　× 死子　（地盘按 KataGo 归属标记，下次落子清除）"
-                    : "■ 黑地　□ 白地　× 死子　（本地估算，下次落子清除）";
+                    ? Lang.T("■ 黑地　□ 白地　× 死子　（地盘按 KataGo 归属标记，下次落子清除）")
+                    : Lang.T("■ 黑地　□ 白地　× 死子　（本地估算，下次落子清除）");
         }
 
         private void HideMarks()
@@ -829,18 +924,17 @@ namespace GoApp
             int bt, wt, bs, ws;
             double d = board.Score(komi, out bt, out wt, out bs, out ws, true);
             string result;
-            if (Math.Abs(d) < 0.01) result = "和棋";
-            else if (d > 0) result = string.Format("黑胜 {0:0.0} 目", d);
-            else result = string.Format("白胜 {0:0.0} 目", -d);
+            if (Math.Abs(d) < 0.01) result = Lang.T("和棋");
+            else if (d > 0) result = Lang.F("黑胜 {0:0.0} 目", d);
+            else result = Lang.F("白胜 {0:0.0} 目", -d);
 
             string deadInfo = (board.DeadBlack + board.DeadWhite) > 0
-                ? string.Format("（已判死黑 {0} 子、白 {1} 子）", board.DeadBlack, board.DeadWhite)
-                : "（未发现死子）";
+                ? Lang.F("（已判死黑 {0} 子、白 {1} 子）", board.DeadBlack, board.DeadWhite)
+                : Lang.T("（未发现死子）");
 
             ShowMarks(board.OwnerMap, board.DeadMap, false);
 
-            lblStatus.Text = string.Format("本地估算：黑 {0}+{1} / 白 {2}+{3}+贴目 → {4}",
-                bs, bt, ws, wt, result);
+            SayF("本地估算：黑 {0}+{1} / 白 {2}+{3}+贴目 → {4}", bs, bt, ws, wt, result);
 
             if (endGame || gameOver)
             {
@@ -853,7 +947,7 @@ namespace GoApp
             {
                 Audio.Play("click");
                 MsgForm.Ask(this, "think", "形势判断",
-                    string.Format("黑：{0} 子 + {1} 目 = {2}\n白：{3} 子 + {4} 目 + 贴目 {5} = {6}\n\n{7}\n{8}\n\n（未连上 KataGo，这是本地估算：未封盘的空地按双方贴身子数估归属，仅供参考）\n棋盘上：黑方块 = 黑地，白方块 = 白地，红叉 = 死子。",
+                    Lang.F("黑：{0} 子 + {1} 目 = {2}\n白：{3} 子 + {4} 目 + 贴目 {5} = {6}\n\n{7}\n{8}\n\n（未连上 KataGo，这是本地估算：未封盘的空地按双方贴身子数估归属，仅供参考）\n棋盘上：黑方块 = 黑地，白方块 = 白地，红叉 = 死子。",
                         bs, bt, bs + bt, ws, wt, komi, ws + wt + komi, result, deadInfo),
                     false);
             }
@@ -1006,7 +1100,7 @@ namespace GoApp
                 history.Add(new int[] { -1, -1, aiColor });
                 gtpDirty = true;              // 无法确认引擎是否也 pass 了，重摆最稳
                 aiRetried = false;
-                lblStatus.Text = string.Format("AI 停一手（{0:0.0}s）", ms / 1000.0);
+                SayF("AI 停一手（{0:0.0}s）", ms / 1000.0);
                 Audio.Play("click");
             }
             else
@@ -1035,8 +1129,7 @@ namespace GoApp
                     history.Add(new int[] { mv[0], mv[1], aiColor });
                     lock (gtpLock) gtpSynced = history.Count;   // genmove 已经把这手落在引擎里了
                     aiRetried = false;
-                    lblStatus.Text = string.Format("AI 落子 {0}{1}（{2:0.0}s）",
-                        "ABCDEFGHJKLMNOPQRST"[mv[0]], 19 - mv[1], ms / 1000.0);
+                    SayF("AI 落子 {0}{1}（{2:0.0}s）", "ABCDEFGHJKLMNOPQRST"[mv[0]], 19 - mv[1], ms / 1000.0);
                     Audio.Play(cap >= 3 ? ("combo" + Math.Min(cap, 4)) : (cap > 0 ? "capture" : "stone"));
                     boardPanel.OnStonePlaced(mv[0], mv[1], aiColor, cap);
                 }
@@ -1053,8 +1146,8 @@ namespace GoApp
         private void UpdateTitle()
         {
             if (prof == null) return;
-            string t = "围棋人机对战 · " + prof.LevelName + " · ★" + prof.Stars;
-            if (prof.WinStreak >= 2) t += " · " + prof.WinStreak + " 连胜";
+            string t = Lang.T("围棋人机对战") + " · " + prof.LevelName + " · ★" + prof.Stars;
+            if (prof.WinStreak >= 2) t += " · " + prof.WinStreak + Lang.T(" 连胜");
             Text = t;
         }
 
@@ -1096,40 +1189,40 @@ namespace GoApp
                 if (wr.LevelUp)
                 {
                     sound = "levelup";
-                    boardPanel.ShowBanner("升段！" + prof.LevelName,
-                        "总 ★" + prof.Stars + " · 天梯 " + lpText, Color.FromArgb(255, 226, 120), 3.2f, "win");
+                    boardPanel.ShowBanner(Lang.T("升段！") + prof.LevelName,
+                        Lang.T("总 ★") + prof.Stars + Lang.T("· 天梯 ") + lpText, Color.FromArgb(255, 226, 120), 3.2f, "win");
                 }
                 else if (newTier > oldTier)
                 {
                     sound = "levelup";
-                    boardPanel.ShowBanner("天梯晋级：" + Profile.TierNames[newTier],
-                        "第 " + Profile.RankOf(newLp).ToString("N0") + " 名 · 天梯 " + lpText,
+                    boardPanel.ShowBanner(Lang.T("天梯晋级：") + Profile.TierNames[newTier],
+                        Lang.T("第 ") + Profile.RankOf(newLp).ToString("N0") + Lang.T(" 名 · 天梯 ") + lpText,
                         Color.FromArgb(210, 190, 255), 3.4f, "medal");
                 }
                 else if (wr.NewBadges.Count > 0)
                 {
                     sound = "badge";
-                    boardPanel.ShowBanner("解锁徽章：" + wr.NewBadges[0],
-                        "已收进「战绩」里 · 天梯 " + lpText, Color.FromArgb(170, 230, 255), 3.2f, "medal");
+                    boardPanel.ShowBanner(Lang.T("解锁徽章：") + wr.NewBadges[0],
+                        Lang.T("已收进「战绩」里 · 天梯 ") + lpText, Color.FromArgb(170, 230, 255), 3.2f, "medal");
                 }
                 else if (wr.Streak >= 3)
                 {
                     sound = "levelup";
-                    boardPanel.ShowBanner(wr.Streak + " 连胜！",
-                        "现在 " + prof.LevelName + " · ★" + prof.Stars + " · 天梯 " + lpText,
+                    boardPanel.ShowBanner(Lang.F("{0} 连胜！", wr.Streak),
+                        Lang.T("现在 ") + prof.LevelName + " · ★" + prof.Stars + Lang.T("· 天梯 ") + lpText,
                         Color.FromArgb(255, 214, 96), 3.2f, "cheer");
                 }
 
-                lblStatus.Text = string.Format("赢！+{0} ★（总 {1} ★，{2}）· 天梯 {3}→{4} · 本局提 {5} 子{6}",
+                SayF("赢！+{0} ★（总 {1} ★，{2}）· 天梯 {3}→{4} · 本局提 {5} 子{6}",
                     wr.StarGain, prof.Stars, prof.LevelName, oldLp, newLp, myCap,
-                    wr.LevelUp ? "　升到 " + prof.LevelName : "");
+                    wr.LevelUp ? Lang.T("　升到 ") + prof.LevelName : "");
             }
             else
             {
                 prof.AddLoss(level, moves, myCap);
                 prof.AppendHistory(level, humanColor == 1, false, diffForMe, moves, minutes);
                 sound = "lose";
-                lblStatus.Text = string.Format("这盘输了，星星一颗不扣（总 {0} ★，{1}）· 天梯 {2}→{3} · 再来一盘？",
+                SayF("这盘输了，星星一颗不扣（总 {0} ★，{1}）· 天梯 {2}→{3} · 再来一盘？",
                     prof.Stars, prof.LevelName, oldLp, newLp);
 
                 // 连输 3 盘：自动帮孩子把对手调低一档，别把人打跑
@@ -1140,8 +1233,8 @@ namespace GoApp
                     finally { inLevelFix = false; }
                     ai.Level = cboLevel.SelectedIndex + 1;
                     sound = "care";
-                    boardPanel.ShowBanner("教练帮你调低一档",
-                        "现在是 " + (cboLevel.SelectedIndex + 1) + " 档 · 慢慢来",
+                    boardPanel.ShowBanner(Lang.T("教练帮你调低一档"),
+                        Lang.F("现在是 {0} 档 · 慢慢来", cboLevel.SelectedIndex + 1),
                         Color.FromArgb(176, 224, 255), 3.4f, "comfort");
                 }
             }
@@ -1159,11 +1252,11 @@ namespace GoApp
         /// <summary>打开软件时的一句问候，顺带告诉他还差几盘升级。</summary>
         private void WelcomeBack()
         {
-            string sub = "★" + prof.Stars + " · " + prof.LevelName + " · 天梯 " + prof.Lp;
-            if (prof.WinStreak >= 2) sub += " · " + prof.WinStreak + " 连胜";
+            string sub = "★" + prof.Stars + " · " + prof.LevelName + " · " + Lang.T("天梯") + " " + prof.Lp;
+            if (prof.WinStreak >= 2) sub += " · " + prof.WinStreak + Lang.T(" 连胜");
             if (prof.NeedForNext > 0 && prof.LevelIndex < Profile.MaxLevel)
-                sub += " · 再赢 " + prof.NeedForNext + " 盘升 " + Profile.LevelNames[prof.LevelIndex + 1];
-            boardPanel.ShowBanner("欢迎回来", sub, Color.FromArgb(255, 226, 130), 4.2f, "happy");
+                sub += " · " + Lang.F("再赢 {0} 盘升 {1}", prof.NeedForNext, Profile.LevelNames[prof.LevelIndex + 1]);
+            boardPanel.ShowBanner(Lang.T("欢迎回来"), sub, Color.FromArgb(255, 226, 130), 4.2f, "happy");
         }
 
         private void OnStats(object sender, EventArgs e)
@@ -1206,7 +1299,7 @@ namespace GoApp
             double km = (double)saved[2];
 
             DialogResult r = MsgForm.Ask(this, "cheer", "接着上次下",
-                string.Format("上次那盘还没下完（已经下了 {0} 手）。\n\n接着下吗？", hist.Count),
+                Lang.F("上次那盘还没下完（已经下了 {0} 手）。\n\n接着下吗？", hist.Count),
                 true);
             if (r != DialogResult.Yes)
             {
@@ -1261,8 +1354,8 @@ namespace GoApp
             Rebuild();
             HideMarks();
             UpdateInfo();
-            lblStatus.Text = string.Format("接着上次下（{0} 手）· {1} · {2} 档",
-                hist.Count, humanColor == 1 ? "你执黑" : "你执白", cboLevel.SelectedIndex + 1);
+            SayF("接着上次下（{0} 手）· {1} · {2} 档",
+                hist.Count, Lang.T(humanColor == 1 ? "你执黑" : "你执白"), cboLevel.SelectedIndex + 1);
             Audio.Play("start");
 
             if (chkPro.Checked && gtp != null && gtp.IsRunning)
@@ -1280,8 +1373,8 @@ namespace GoApp
         {
             string who = turn == 1 ? "黑" : "白";
             string mine = humanColor == 1 ? "你执黑" : "你执白";
-            lblInfo.Text = string.Format("第 {0} 手 · 轮到{1} · {2} · 贴目 {3:0.0} · 黑提 {4}，白提 {5}",
-                board.MoveNumber, who, mine, komi, board.CapturedByBlack, board.CapturedByWhite);
+            lblInfo.Text = Lang.F("第 {0} 手 · 轮到{1} · {2} · 贴目 {3:0.0} · 黑提 {4}，白提 {5}",
+                board.MoveNumber, Lang.T(who), Lang.T(mine), komi, board.CapturedByBlack, board.CapturedByWhite);
         }
 
         private void OnClosing(object sender, FormClosingEventArgs e)

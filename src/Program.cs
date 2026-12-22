@@ -8,6 +8,10 @@ namespace GoApp
     {
         /// <summary>--donate 启动参数：开窗后直接弹出打赏窗（截图与自检用）。</summary>
         public static bool AutoDonate = false;
+        /// <summary>--about 启动参数：开窗后直接弹关于窗（截图与自检用）。</summary>
+        public static bool AutoAbout = false;
+        /// <summary>--stats 启动参数：开窗后直接弹战绩窗（截图与自检用）。</summary>
+        public static bool AutoStats = false;
 
         [STAThread]
         static int Main(string[] args)
@@ -24,10 +28,13 @@ namespace GoApp
                 if (args[i] == "--handicap" && i + 1 < args.Length) int.TryParse(args[i + 1], out hc);
                 else if (args[i] == "--pro") pro = true;
                 else if (args[i] == "--donate") AutoDonate = true;
+                else if (args[i] == "--about") AutoAbout = true;
+                else if (args[i] == "--stats") AutoStats = true;
             }
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Lang.Load();      // 界面语言：读 %APPDATA%\GoApp\lang.txt；没有就按系统语言定，不认识的系统语言一律英文
             Application.Run(new MainForm(hc, pro));
             return 0;
         }
@@ -45,6 +52,7 @@ namespace GoApp
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Lang.Load();
             MainForm f = new MainForm();
             demoTimer = new System.Windows.Forms.Timer();
             demoTimer.Interval = 800;

@@ -14,7 +14,9 @@ namespace GoApp
         /// <summary>一套皮肤的配色：棋盘底色、木纹、网格、坐标，以及黑白棋子自身的色。</summary>
         public class SkinDef
         {
-            public string Name;
+            public string NameZh;
+            /// <summary>按当前语言输出皮肤名。</summary>
+            public string Name { get { return Lang.T(NameZh); } }
             public Color Back, Bg1, Bg2, Grain, Grain2, Grid, Border, Star, Label;
             public Color EdgeOuter, EdgeInner, Vignette;
             public Color BlackA, BlackB, BlackRim, WhiteA, WhiteB, WhiteRim, StoneGlow;
@@ -24,7 +26,7 @@ namespace GoApp
         public static readonly SkinDef[] Skins = new SkinDef[]
         {
             new SkinDef {
-                Name = "榉木经典",
+                NameZh = "榉木经典",
                 Back = Color.FromArgb(150, 108, 60),
                 Bg1 = Color.FromArgb(219, 174, 112), Bg2 = Color.FromArgb(156, 108, 58),
                 Grain = Color.FromArgb(96, 60, 24), Grain2 = Color.FromArgb(74, 44, 16),
@@ -36,7 +38,7 @@ namespace GoApp
                 WhiteA = Color.FromArgb(255, 255, 252), WhiteB = Color.FromArgb(196, 188, 172), WhiteRim = Color.FromArgb(120, 120, 108, 88), StoneGlow = Color.FromArgb(0, 255, 255, 255)
             },
             new SkinDef {
-                Name = "墨玉深色",
+                NameZh = "墨玉深色",
                 Back = Color.FromArgb(34, 36, 42),
                 Bg1 = Color.FromArgb(58, 62, 72), Bg2 = Color.FromArgb(24, 25, 31),
                 Grain = Color.FromArgb(132, 140, 156), Grain2 = Color.FromArgb(6, 6, 10),
@@ -48,7 +50,7 @@ namespace GoApp
                 WhiteA = Color.FromArgb(250, 252, 255), WhiteB = Color.FromArgb(186, 196, 214), WhiteRim = Color.FromArgb(150, 96, 104, 124), StoneGlow = Color.FromArgb(120, 232, 240, 255)
             },
             new SkinDef {
-                Name = "青瓷浅绿",
+                NameZh = "青瓷浅绿",
                 Back = Color.FromArgb(176, 196, 182),
                 Bg1 = Color.FromArgb(222, 235, 222), Bg2 = Color.FromArgb(158, 184, 166),
                 Grain = Color.FromArgb(86, 116, 94), Grain2 = Color.FromArgb(58, 86, 64),
@@ -502,7 +504,7 @@ namespace GoApp
             }
             moveSnap = null;
 
-            if (capCount >= 3) FloatText("连击 ×" + capCount, Color.FromArgb(255, 214, 80), cell * 0.78f);
+            if (capCount >= 3) FloatText(Lang.T("连击 ×") + capCount, Color.FromArgb(255, 214, 80), cell * 0.78f);
             else if (capCount > 0) Burst(cx, cy, 6, 0);
 
             animTimer.Start();
@@ -937,7 +939,7 @@ namespace GoApp
                     g.DrawString(main, f1, mb, tx, ty);
                 }
 
-                string hint = "点击「新 局」再来一盘";
+                string hint = Lang.T("点击「新 局」再来一盘");
                 SizeF s2 = g.MeasureString(hint, f2);
                 if (t > 0.7)
                 {

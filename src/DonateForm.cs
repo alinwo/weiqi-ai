@@ -9,7 +9,7 @@ namespace GoApp
     /// <summary>
     /// 打赏窗口：只收数字货币（USDT / USDC），三条链同一个地址。
     /// 地址读程序目录或 %APPDATA%\GoApp 下的 donate_crypto.txt 第一行，没放就用内置默认值。
-    /// 收款码、赞助链接等其它方式暂不显示。全部功能免费，打赏纯自愿。
+    /// 收款码、赞助链接等其它方式暂不显示。全部功能免费，打赏纯自愿。文案随语言。
     /// </summary>
     public class DonateForm : Form
     {
@@ -34,7 +34,7 @@ namespace GoApp
 
         public DonateForm()
         {
-            Text = "请我喝一杯咖啡";
+            Text = Lang.T("请我喝一杯咖啡");
             ClientSize = new Size(620, 546);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
@@ -47,11 +47,11 @@ namespace GoApp
 
             Label body = new Label();
             body.AutoSize = false;
-            body.SetBounds(186, 92, 412, 96);
+            body.SetBounds(186, 90, 412, 118);
             body.ForeColor = Color.FromArgb(58, 52, 44);
-            body.Text = "这程序只有我一个人在写：AI 引擎、天梯、形象、特效、音效。\r\n" +
-                        "全部功能免费开放，没有激活码，也不限档位和皮肤。\r\n" +
-                        "下得开心时，转点 USDT / USDC 请我喝咖啡，金额随意。";
+            body.Text = Lang.T("这程序只有我一个人在写：AI 引擎、天梯、形象、特效、音效。\r\n" +
+                               "全部功能免费开放，没有激活码，也不限档位和皮肤。\r\n" +
+                               "下得开心时，转点 USDT / USDC 请我喝咖啡，金额随意。");
             Controls.Add(body);
 
             string addr = FindCryptoAddr();
@@ -61,14 +61,14 @@ namespace GoApp
             cTitle.SetBounds(60, 226, 380, 24);
             cTitle.Font = new Font("Microsoft YaHei", 11f, FontStyle.Bold);
             cTitle.ForeColor = Color.FromArgb(70, 62, 50);
-            cTitle.Text = "打赏方式：USDT / USDC";
+            cTitle.Text = Lang.T("打赏方式：USDT / USDC");
             Controls.Add(cTitle);
 
             Label cKind = new Label();
             cKind.AutoSize = false;
             cKind.SetBounds(60, 254, 500, 20);
             cKind.ForeColor = Color.FromArgb(120, 112, 98);
-            cKind.Text = "Ethereum、Arbitrum、BNB Chain 三条链通用，地址就下面这一个";
+            cKind.Text = Lang.T("Ethereum、Arbitrum、BNB Chain 三条链通用，地址就下面这一个");
             Controls.Add(cKind);
 
             TextBox addrBox = new TextBox();
@@ -82,20 +82,20 @@ namespace GoApp
             Controls.Add(addrBox);
 
             Button btnCopy = new Button();
-            btnCopy.Text = "复制地址";
+            btnCopy.Text = Lang.T("复制地址");
             btnCopy.SetBounds(488, 281, 86, 30);
             btnCopy.Click += delegate
             {
                 try { Clipboard.SetText(addr); } catch { }
                 Audio.Play("click");
-                btnCopy.Text = "已复制";
+                btnCopy.Text = Lang.T("已复制");
                 Timer t = new Timer();
                 t.Interval = 1600;
                 t.Tick += delegate
                 {
                     t.Stop();
                     t.Dispose();
-                    if (!btnCopy.IsDisposed) btnCopy.Text = "复制地址";
+                    if (!btnCopy.IsDisposed) btnCopy.Text = Lang.T("复制地址");
                 };
                 t.Start();
             };
@@ -119,8 +119,8 @@ namespace GoApp
             cWarn.SetBounds(60, 396, 520, 44);
             cWarn.ForeColor = Color.FromArgb(152, 143, 128);
             cWarn.Font = new Font("Microsoft YaHei", 8.5f);
-            cWarn.Text = "只转 USDT 或 USDC，网络三选一：ERC20 / Arbitrum One / BNB Chain。\r\n" +
-                         "币种选错、链选错，钱都找不回来。";
+            cWarn.Text = Lang.T("只转 USDT 或 USDC，网络三选一：ERC20 / Arbitrum One / BNB Chain。\r\n" +
+                                "币种选错、链选错，钱都找不回来。");
             Controls.Add(cWarn);
 
             Label tip = new Label();
@@ -129,11 +129,11 @@ namespace GoApp
             tip.TextAlign = ContentAlignment.MiddleCenter;
             tip.ForeColor = Color.FromArgb(150, 142, 128);
             tip.Font = new Font("Microsoft YaHei", 8.5f);
-            tip.Text = "不捐也照样能下，全部功能一个不少 · 在 GitHub 上点个 Star 也是支持";
+            tip.Text = Lang.T("不捐也照样能下，全部功能一个不少 · 在 GitHub 上点个 Star 也是支持");
             Controls.Add(tip);
 
             Button btnClose = new Button();
-            btnClose.Text = "先不捐，去下棋";
+            btnClose.Text = Lang.T("先不捐，去下棋");
             btnClose.SetBounds(ClientSize.Width - 156, ClientSize.Height - 54, 140, 34);
             btnClose.Click += delegate
             {
@@ -156,7 +156,7 @@ namespace GoApp
             using (Font f = new Font("Microsoft YaHei", 17f, FontStyle.Bold))
             using (SolidBrush b = new SolidBrush(Color.FromArgb(38, 34, 28)))
             {
-                g.DrawString("请我喝一杯咖啡", f, b, 186, 34);
+                g.DrawString(Lang.T("请我喝一杯咖啡"), f, b, 186, 34);
             }
             using (Pen p = new Pen(Color.FromArgb(226, 216, 198), 1f))
             {
