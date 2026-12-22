@@ -1,0 +1,55 @@
+源代码可见许可（非商业）v1.0
+Source-Available Non-Commercial License v1.0
+
+Copyright (c) 2026 alinwo
+https://github.com/alinwo/weiqi-ai
+
+================================================================
+一、允许
+================================================================
+1. 查看、学习、研究本仓库的源代码。
+2. 复制、修改源代码，并在本机编译成可执行文件供个人使用。
+3. 在**非商业**场景下免费分发原始或修改后的版本，但必须保留本许可文件
+   与作者署名（项目名与作者链接）。
+
+================================================================
+二、禁止
+================================================================
+1. 将本软件或其任何修改版用于商业目的，包括但不限于：
+   销售、预装、捆绑、随硬件附赠、作为收费服务的一部分、
+   在应用商店或下载站以盈利为目的分发。
+2. 移除或隐藏作者署名、本许可声明。
+3. 以作者名义或本项目名义进行推广、背书或承诺。
+
+================================================================
+三、商业授权
+================================================================
+需要商业使用时，请通过 GitHub Issue 联系作者单独获取书面授权。
+
+================================================================
+四、免责
+================================================================
+本软件按"现状"（AS IS）提供，不附带任何明示或暗示的担保，
+包括但不限于适销性与特定用途适用性的担保。
+
+在适用法律允许的最大范围内，作者不对因使用或无法使用本软件
+而产生的任何直接、间接、偶然或后果性损失承担责任。
+
+================================================================
+English
+================================================================
+1. You may view, study and modify the source code, and compile it for
+   personal, non-commercial use.
+2. You may redistribute the original or modified versions for
+   non-commercial purposes, provided this license file and the author's
+   attribution are retained.
+3. You may NOT use this software or any derivative for any commercial
+   purpose, including selling, pre-installing, bundling with hardware,
+   or distributing for profit through app stores or download sites.
+4. Commercial use requires separate written permission from the author.
+   Contact the author via GitHub Issues.
+5. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. IN NO EVENT
+   SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE.

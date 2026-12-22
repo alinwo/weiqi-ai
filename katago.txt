@@ -1,0 +1,3 @@
+C:\KataGo\engine\katago.exe
+C:\KataGo\kata1-b18c384nbt.bin.gz
+C:\KataGo\gtp.cfg

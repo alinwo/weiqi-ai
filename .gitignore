@@ -1,0 +1,35 @@
+# 构建产物与运行产物
+*.exe
+*.dll
+*.pdb
+obj/
+bin/
+KataGo/
+围棋人机对战_分发包/
+*.zip
+*.7z
+*.rar
+
+# 测试临时文件
+tools/_tmp*/
+tools/*.log
+tools/*.dll
+
+# 根目录下的临时截图（精选展示图在 screenshots/ 下）
+/*.png
+/*.jpg
+/*.jpeg
+
+# 系统与编辑器
+Thumbs.db
+desktop.ini
+.vs/
+*.user
+*.suo
+.DS_Store
+
+# 开发过程中的临时产物
+args.log
+tools/katago.txt
+tools/*.png
+
