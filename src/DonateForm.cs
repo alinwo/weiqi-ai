@@ -10,13 +10,16 @@ namespace GoApp
     /// <summary>
     /// 打赏窗口：左边卡通形象，中间收款码，底部可点链接。
     /// 收款码读程序目录或 %APPDATA%\GoApp 下的 donate.png / .jpg / .jpeg / .bmp；
-    /// 赞助链接读同目录 donate.txt 的第一行非空内容（以 http 开头即变成可点链接）。
-    /// 没有收款码时只显示一句客气话，不暴露任何技术细节给买家。
+    /// 赞助链接读同目录 donate.txt 的第一行非空内容（以 http 开头即变成可点链接），
+    /// 没放 donate.txt 时默认指向项目主页。全部功能免费，打赏纯自愿。
     /// </summary>
     public class DonateForm : Form
     {
         private static readonly Rectangle PicBox = new Rectangle(202, 200, 216, 216);
         private static readonly string[] PicNames = new string[] { "donate.png", "donate.jpg", "donate.jpeg", "donate.bmp" };
+
+        /// <summary>没放 donate.txt 时的默认链接：项目主页（上面写着打赏方式）。</summary>
+        public const string DefaultLink = "https://github.com/alinwo/weiqi-ai";
 
         private PictureBox pic;
         private bool hasPic;
@@ -46,9 +49,9 @@ namespace GoApp
             body.AutoSize = false;
             body.SetBounds(186, 92, 412, 96);
             body.ForeColor = Color.FromArgb(58, 52, 44);
-            body.Text = "这个程序只有我一个人在写：AI 引擎、天梯、卡通形象、特效和音效。\r\n" +
-                        "下得开心、赢棋顺手的时候，可以扫码请我喝一杯咖啡。\r\n" +
-                        "金额随意，不捐也完全不影响任何功能。";
+            body.Text = "这程序只有我一个人在写：AI 引擎、天梯、形象、特效、音效。\r\n" +
+                        "全部功能免费开放，没有激活码，也不限档位和皮肤。\r\n" +
+                        "下得开心时，可以扫码请我喝咖啡，金额随意。";
             Controls.Add(body);
 
             string img = FindPic();
@@ -80,25 +83,35 @@ namespace GoApp
                 no.TextAlign = ContentAlignment.MiddleCenter;
                 no.ForeColor = Color.FromArgb(158, 148, 132);
                 no.Font = new Font("Microsoft YaHei", 9.5f);
-                no.Text = "作者还没放收款码\r\n这份心意先收下了";
+                no.Text = "收款码放在项目主页\r\n点下面的链接就能看到";
                 Controls.Add(no);
             }
 
             string url = FindLink();
-            if (url != null)
+            if (url == null) url = DefaultLink;
             {
                 LinkLabel lnk = new LinkLabel();
                 lnk.AutoSize = false;
                 lnk.SetBounds(60, 428, 500, 22);
                 lnk.TextAlign = ContentAlignment.MiddleCenter;
-                lnk.Text = url;
+                lnk.Text = ShortUrl(url);
+                string target = url;
                 lnk.LinkClicked += delegate
                 {
-                    try { Process.Start(url); }
+                    try { Process.Start(target); }
                     catch { }
                 };
                 Controls.Add(lnk);
             }
+
+            Label tip = new Label();
+            tip.AutoSize = false;
+            tip.SetBounds(60, 452, 500, 20);
+            tip.TextAlign = ContentAlignment.MiddleCenter;
+            tip.ForeColor = Color.FromArgb(150, 142, 128);
+            tip.Font = new Font("Microsoft YaHei", 8.5f);
+            tip.Text = "不捐也照样能下，全部功能一个不少 · 在 GitHub 上点个 Star 也是支持";
+            Controls.Add(tip);
 
             Button btnClose = new Button();
             btnClose.Text = "先不捐，去下棋";
@@ -137,6 +150,15 @@ namespace GoApp
                     g.DrawRectangle(p, PicBox);
                 }
             }
+        }
+
+        /// <summary>链接显示去掉协议头，短一点不挤。</summary>
+        private static string ShortUrl(string url)
+        {
+            if (url == null) return "";
+            if (url.StartsWith("https://")) return url.Substring(8);
+            if (url.StartsWith("http://")) return url.Substring(7);
+            return url;
         }
 
         private static string[] Dirs()

@@ -25,7 +25,6 @@ namespace GoApp
         private Label lblStatus;
         private CheckBox chkMusic;
         private CheckBox chkSfx;
-        private Button btnActivate;
         private Button btnDonate;
         private StatusStrip statusStrip;
         private ToolStripStatusLabel lblInfo;
@@ -39,9 +38,7 @@ namespace GoApp
         private DateTime lastHumanClick = DateTime.MinValue;   // 上次人类落子时间，用于防连点
         private bool gameOver;
         private bool scoring;
-        private bool licensed;
-        private bool levelClamped;
-        private const int FreeMaxLevel = 1;    // 免费版职业模式只给 1 档（手数不限）
+        // v2.5 起全功能免费开源，不再有激活码与档位/皮肤限制
         private AiEngine ai;
         private GtpEngine gtp;
         private readonly object gtpLock = new object();
@@ -87,9 +84,7 @@ namespace GoApp
             StartPosition = FormStartPosition.CenterScreen;
             MinimumSize = new Size(884, 804);
             Font = new Font("Microsoft YaHei", 9f);
-            licensed = License.IsActivated();
             prof = Profile.Load();
-            if (!licensed) Text = "围棋人机对战（免费版）";
             ai = new AiEngine(5, Environment.TickCount);
 
             panelTop = new Panel();
@@ -117,7 +112,7 @@ namespace GoApp
                 else tag = "最强";
                 cboLevel.Items.Add(string.Format("{0} 级档 · {1}", i, tag));
             }
-            cboLevel.SelectedIndex = licensed ? 4 : 0;
+            cboLevel.SelectedIndex = 4;
             top.Controls.Add(cboLevel);
 
             cboColor = new ComboBox();
@@ -170,15 +165,9 @@ namespace GoApp
 
             btnNew = new Button();
             btnNew.Text = "新 局";
-            btnNew.SetBounds(648, 9, 72, 28);
+            btnNew.SetBounds(700, 9, 96, 28);
             btnNew.Click += new EventHandler(OnNewGame);
             top.Controls.Add(btnNew);
-
-            btnActivate = new Button();
-            btnActivate.Text = licensed ? "已激活" : "激 活";
-            btnActivate.SetBounds(724, 9, 76, 28);
-            btnActivate.Click += new EventHandler(OnActivate);
-            top.Controls.Add(btnActivate);
 
             // 打赏：主界面第一行最右，暖色常驻，不限版本
             btnDonate = new Button();
@@ -239,7 +228,7 @@ namespace GoApp
             });
             top.Controls.Add(chkSfx);
 
-            // 皮肤：免费版只能留第 1 套，切换时要激活
+            // 皮肤：三套都可直接切
             Label ls = new Label();
             ls.Text = "皮肤";
             ls.SetBounds(542, 57, 48, 22);
@@ -375,59 +364,18 @@ namespace GoApp
         }
 
         private bool inLevelFix;
-        private bool inSkinFix;
 
         private void OnLevelChanged(object sender, EventArgs e)
         {
-            int lv = cboLevel.SelectedIndex + 1;
             if (inLevelFix) return;   // 程序自己回退时不要再走一遍逻辑
-            // 免费版：选 1 级以上立刻提示，先把档位退回 1 档，再问要不要激活
-            if (!licensed && lv > FreeMaxLevel)
-            {
-                inLevelFix = true;
-                try { cboLevel.SelectedIndex = FreeMaxLevel - 1; }
-                finally { inLevelFix = false; }
-                ai.Level = FreeMaxLevel;
-                lblStatus.Text = "免费版只有 1 档，已退回 1 档";
-                if (AskRegister(string.Format("难度 {0} 档", lv)))
-                    cboLevel.SelectedIndex = lv - 1;   // 激活成功，恢复用户刚才选的档位
-                return;
-            }
             ai.Level = cboLevel.SelectedIndex + 1;
         }
 
-        /// <summary>免费版点了激活版功能：直接弹窗引导，愿意去激活就打开激活窗。返回是否已激活。</summary>
-        private bool AskRegister(string what)
-        {
-            Audio.Play("click");
-            DialogResult r = MsgForm.Ask(this, "wow", "需要激活",
-                what + " 属于激活版功能。\n\n免费版可以完整下棋：1 档、手数不限，\n能下完一整盘并终局精算。\n激活后解锁职业模式 2~10 档难度、三套棋盘皮肤。\n\n现在去激活？",
-                true, "去激活", "先不激活");
-            if (r == DialogResult.Yes) OnActivate(null, EventArgs.Empty);
-            return licensed;
-        }
-
-        /// <summary>换皮肤：免费版只有第 1 套，切别的要先激活。</summary>
+        /// <summary>换皮肤：三套都可直接切。</summary>
         private void OnSkinChanged(object sender, EventArgs e)
         {
             int idx = cboSkin.SelectedIndex;
             if (idx < 0) return;
-            if (inSkinFix) return;   // 程序自己回退时不要再走一遍逻辑
-            if (!licensed && idx > 0)
-            {
-                // 先把选择退回第 1 套，界面和棋盘保持一致，再问要不要激活
-                inSkinFix = true;
-                try { cboSkin.SelectedIndex = 0; }
-                finally { inSkinFix = false; }
-                boardPanel.Skin = 0;
-                lblStatus.Text = "免费版只有第 1 套皮肤，已退回";
-                if (AskRegister("换皮肤"))
-                {
-                    cboSkin.SelectedIndex = idx;
-                    boardPanel.Skin = idx;
-                }
-                return;
-            }
             boardPanel.Skin = idx;
             if (lblStatus != null) lblStatus.Text = "当前皮肤：" + BoardPanel.Skins[idx].Name;
         }
@@ -435,7 +383,7 @@ namespace GoApp
         private void OnAbout(object sender, EventArgs e)
         {
             Audio.Play("click");
-            using (AboutForm f = new AboutForm(licensed))
+            using (AboutForm f = new AboutForm())
             {
                 f.ShowDialog(this);
             }
@@ -445,53 +393,6 @@ namespace GoApp
         {
             Audio.Play("click");
             DonateForm.Open(this);
-        }
-
-        private void OnActivate(object sender, EventArgs e)
-        {
-            using (ActivateForm f = new ActivateForm())
-            {
-                f.ShowDialog(this);
-            }
-            bool now = License.IsActivated();
-            if (now != licensed)
-            {
-                licensed = now;
-            }
-            Text = licensed ? "围棋人机对战" : "围棋人机对战（免费版）";
-            UpdateTitle();
-            btnActivate.Text = licensed ? "已激活" : "激 活";
-            if (licensed)
-            {
-                lblStatus.Text = "已激活：职业模式 2~10 档已解锁";
-                Audio.Play("win");
-            }
-            else
-            {
-                // 被清除激活或激活失败：档位与皮肤都退回免费版范围
-                if (cboLevel != null && cboLevel.SelectedIndex > 0)
-                {
-                    inLevelFix = true;
-                    try { cboLevel.SelectedIndex = 0; } finally { inLevelFix = false; }
-                    ai.Level = FreeMaxLevel;
-                }
-                if (cboSkin != null && cboSkin.SelectedIndex > 0)
-                {
-                    inSkinFix = true;
-                    try { cboSkin.SelectedIndex = 0; } finally { inSkinFix = false; }
-                    boardPanel.Skin = 0;
-                }
-                lblStatus.Text = "已回到免费版：1 档、手数不限";
-            }
-            UpdateInfo();
-        }
-
-        /// <summary>免费版想用高档位时引导激活（手数不再限制）。</summary>
-        private void HintUpgrade()
-        {
-            if (licensed) return;
-            lblStatus.Text = "高档位需要激活：点右上角「激 活」解锁 2~10 档（手数一直不限）";
-            Audio.Play("click");
         }
 
         private void OnColorChanged(object sender, EventArgs e)
@@ -585,8 +486,7 @@ namespace GoApp
             lastHumanClick = DateTime.MinValue;   // 新局允许马上落子
             btnEnd.Enabled = true;
             lblStatus.Text = (handicap >= 2 ? string.Format("让 {0} 子开局（黑预置，白先，贴 0）· ", handicap) : "")
-                + (licensed ? "新局开始"
-                : "新局开始（免费版：职业模式仅 1 档，手数不限）");
+                + "新局开始";
             boardPanel.HideResult();
             boardPanel.ClearFx();
             HideMarks();
@@ -1014,10 +914,6 @@ namespace GoApp
             GoBoard snapshot = board.Clone();
             bool pro = chkPro.Checked;
             int level = ai.Level;
-            bool clamped = false;
-            if (!licensed && level > FreeMaxLevel) { level = FreeMaxLevel; clamped = true; }   // 免费版限 1 档
-            levelClamped = clamped;
-            if (clamped) lblStatus.Text = "免费版只有 1 档（手数不限），激活后可用 2~10 档";
 
             Thread t = new Thread(new ThreadStart(delegate
             {
@@ -1139,9 +1035,8 @@ namespace GoApp
                     history.Add(new int[] { mv[0], mv[1], aiColor });
                     lock (gtpLock) gtpSynced = history.Count;   // genmove 已经把这手落在引擎里了
                     aiRetried = false;
-                    lblStatus.Text = string.Format("AI 落子 {0}{1}（{2:0.0}s）{3}",
-                        "ABCDEFGHJKLMNOPQRST"[mv[0]], 19 - mv[1], ms / 1000.0,
-                        levelClamped ? "· 免费版限 1 档" : "");
+                    lblStatus.Text = string.Format("AI 落子 {0}{1}（{2:0.0}s）",
+                        "ABCDEFGHJKLMNOPQRST"[mv[0]], 19 - mv[1], ms / 1000.0);
                     Audio.Play(cap >= 3 ? ("combo" + Math.Min(cap, 4)) : (cap > 0 ? "capture" : "stone"));
                     boardPanel.OnStonePlaced(mv[0], mv[1], aiColor, cap);
                 }
@@ -1159,7 +1054,6 @@ namespace GoApp
         {
             if (prof == null) return;
             string t = "围棋人机对战 · " + prof.LevelName + " · ★" + prof.Stars;
-            if (!licensed) t = "围棋人机对战（免费版）· " + prof.LevelName + " · ★" + prof.Stars;
             if (prof.WinStreak >= 2) t += " · " + prof.WinStreak + " 连胜";
             Text = t;
         }
@@ -1239,7 +1133,7 @@ namespace GoApp
                     prof.Stars, prof.LevelName, oldLp, newLp);
 
                 // 连输 3 盘：自动帮孩子把对手调低一档，别把人打跑
-                if (prof.LossStreak >= 3 && licensed && cboLevel != null && cboLevel.SelectedIndex > 0)
+                if (prof.LossStreak >= 3 && cboLevel != null && cboLevel.SelectedIndex > 0)
                 {
                     inLevelFix = true;
                     try { cboLevel.SelectedIndex = cboLevel.SelectedIndex - 1; }
@@ -1329,7 +1223,6 @@ namespace GoApp
                 int lv = level;
                 if (lv < 1) lv = 1;
                 if (lv > 10) lv = 10;
-                if (!licensed && lv > FreeMaxLevel) lv = FreeMaxLevel;
                 cboLevel.SelectedIndex = lv - 1;
             }
             finally

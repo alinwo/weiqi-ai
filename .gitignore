@@ -33,3 +33,12 @@ args.log
 tools/katago.txt
 tools/*.png
 
+# tools 下只保留可复现的构建与截图脚本，其余都是本机开发时的临时脚本
+/tools/*
+!/tools/build.ps1
+!/tools/build2.ps1
+!/tools/pack.ps1
+!/tools/shot.ps1
+!/tools/about_shot.ps1
+!/tools/gen_audio.py
+!/tools/gen_sfx.py
