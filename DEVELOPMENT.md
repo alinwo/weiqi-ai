@@ -1,4 +1,4 @@
-﻿# 围棋人机对战（本机单机版）
+# 围棋人机对战（本机单机版）
 
 一个双击即用的 Windows 围棋程序：自带 AI 引擎，可下 19 路标准棋，10 档难度可调，贴目 0~50 目可调（默认 7.5），支持悔棋、停一手、数子（中国规则）。另留 KataGo 接口，配置后可获得职业级对手。
 
@@ -17,7 +17,7 @@
 | 英文/日/韩译文过长撑破布局 | 第一二行控件整体重排（见下表坐标），并把易挤的译名缩短：`Lv {0} · {1}`、`New / 新規 / 새 판`、让子 `Stones / 置石 / 접바둑`、皮肤 `Beech / Jade / Celadon / 너도밤나무`、难度 `Novice/Easy/Medium/Hard/Strong/Top`、韩文难度标签用「난도」。`AboutForm` 改成按实测文字高度自适应（`TextRenderer.MeasureText` 量 hello 与正文，窗口随之下移/加高，最高不超过屏幕工作区-40）。`BadgeForm` 副标题改 "Saved on this PC — back up any time"，八个网格表头改 `Best run / Run / Top level / Moves / Win %`，徽章名改 `Beat Lv5 / 50 caps / 1 dan` 等短标记，`{0} 盘` 英文改纯 `{0}`，记录行黑/白与胜/负显示时翻译、**存档仍写中文**（判断 `h[3]=="胜"` 不受影响）。 |
 | 实测 | 主程序 148,480 字节。逐窗截图验收：中文/英文/日文/韩文主界面各一张（`v29-A`～`v29-D`）、英文关于窗（`v29-E`）、英文与中文战绩窗（`v29-F`/`v29-G`）、**运行时切换验证**（`v29-H-切换英文` 中文→英文全窗生效且棋盘未清空；`v29-H-多跳-step2` 再跳一次到韩文，全部正确无残留，证明原文没被污染）、单文件版（`v29-I-单文件英文`）。 |
 | 版本与包 | `src_boot/Boot.cs` 的 `AppVersion` 与 `tools/make_single.ps1` 的 `$ver` 一并升 2.9.0（解压目录 `app-2.9.0`，`.ok` = 2.9.0）；单文件版重打：payload 54 个文件 / 107,388,986 字节，成品 107,401,216 字节（102.4 MB）。 |
-| 文档同步 | README / README.en 功能表加"四语言界面"行、下载表改 `weiqi-ai-v2.9-single.exe`、结尾版本 v2.9；使用手册新增第十七章「界面语言」（含 `--about/--stats/--donate` 自检参数）；`screenshots/01-main.png` 换成含语言下拉的新主界面。 |
+| 文档同步 | README 拆成四语种：`README.md`（英文，GitHub 默认显示）、`README.zh.md`、`README.ja.md`、`README.ko.md`，每份顶部一行语言切换（English · 简体中文 · 日本語 · 한국어）；功能表加四语言界面行、下载表改 `weiqi-ai-v2.9-single.exe`、结尾版本 v2.9；原 `README.en.md` 内容并入 `README.md` 后删除，不留重复副本。使用手册新增第十七章「界面语言」（含 `--about`/`--stats`/`--donate` 自检参数）；`screenshots/01-main.png` 换成含语言下拉的新主界面。 |
 
 ### v2.9 主界面控件坐标（900×884）
 

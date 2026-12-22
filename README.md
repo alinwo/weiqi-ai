@@ -1,132 +1,156 @@
-# 围棋人机对战 · Weiqi AI
+# Weiqi AI — Human vs AI Go for Windows
 
-一款**完全离线**运行的 Windows 围棋人机对战软件。双击即用，免安装、不联网、不写注册表。
+**English** · [简体中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-**全部功能免费开放**，没有激活码、没有试用限制、不用注册账号。
+A **fully offline** Go (Weiqi / Baduk) program for Windows. Unzip, double-click, play.
+No installer, no network, no registry writes.
 
-**单文件版**：下载下来只有一个 exe，里面装好了 KataGo 引擎、神经网络权重、音效和头像。第一次双击时它自己把这些东西准备到本机（约 5 秒，带进度条），之后每次都是秒开。
+**Every feature is free** — no activation code, no trial limits, no account.
 
-简体中文 | [English](README.en.md)
+**Single-file build**: the download is one exe that already contains the KataGo engine, the
+neural net weights, all sounds and avatars. On first launch it unpacks them to your machine
+(~5 s, with a progress bar), and every launch after that is instant.
 
-![主界面](screenshots/01-main.png)
+**Four UI languages**: 中文 / English / 日本語 / 한국어, switchable from the main window at any
+time. On first launch the program follows your Windows language and falls back to English for
+anything unsupported.
 
-## 它是什么
+![Main window](screenshots/01-main.png)
 
-一个人写的单机围棋陪练。对手是电脑，从"刚会数气"到"职业棋手水平"一共 10 个档位。
+## What it is
 
-适合随时想下一盘、又不想上网被人围观的人；也适合给孩子当入门陪练——整盘下完、不用注册、不弹广告。
+A single-player Go trainer written by one person. Your opponent is the computer, with
+10 difficulty levels from "just learned about liberties" to professional strength.
 
-- **完全离线**：不联网、不注册账号、不上传棋谱
-- **单文件**：一个 exe 就是全部，约 102 MB，含职业引擎与权重
-- **免安装**：不写注册表、不需要管理员权限；不想要了删掉解压目录即可
-- **Win7 以上**：不需要装 .NET，系统自带运行库
+Built for people who want a game whenever they feel like it, without signing up or being
+watched online. Also works well as a first opponent for kids — full games, no account, no ads.
 
-## 功能
+- **Fully offline** — no network access, no account, no game records uploaded
+- **One file** — a single ~102 MB exe containing the professional engine and weights
+- **Portable** — no registry writes, no admin rights; delete the unpack folder to uninstall
+- **Windows 7+** — no .NET install required, the system runtime is enough
 
-| 能力 | 说明 |
+## Features
+
+| Feature | Notes |
 | --- | --- |
-| 10 档难度 | 内置自研引擎，可选 KataGo（最高档职业棋手水平），全部开放 |
-| 让子 2~9 子 | 标准星位预置，自动改为白先、贴目归 0，职业 AI 也能让 |
-| 贴目 0~50 目 | 0.5 目一档，中国规则 |
-| 终局精算 | 数子后直接在棋盘上标出地盘归属与被判死的棋子 |
-| 悔棋 / 停一手 / 形势判断 | 随时反悔、跳过、看形势 |
-| 天梯系统 | 每盘结算天梯分与排名，星星段位、徽章墙 |
-| 三套皮肤 | 榉木经典 / 墨玉深色 / 青瓷浅绿 |
-| 音乐与音效 | 21 个自制音效 + 背景音乐 |
-| 自动续盘 | 没下完的棋自动保存，下次打开接着下 |
-| 卡通形象 | 所有弹窗配自绘卡通形象，素材在 `avatar/` |
-| 无任何限制 | 没有激活码、没有功能锁、没有手数或时间限制 |
-| 四语言界面 | 中文 / English / 日本語 / 한국어，主界面下拉随时切换；首次启动按系统语言自动选，遇到不支持的语言一律英文 |
+| 10 levels | Built-in engine, optionally KataGo (professional strength), all unlocked |
+| Handicap 2–9 stones | Standard star points, White moves first, komi set to 0 |
+| Komi 0–50 | 0.5 step, Chinese rules |
+| Precise scoring | Territory ownership and dead stones marked directly on the board |
+| Undo / pass / estimate | Take back a move, skip a turn, check who is ahead |
+| Ladder rating | Every game updates your rating, rank and badges |
+| 3 board skins | Beech / dark jade / celadon |
+| Music & SFX | 21 self-made sound effects plus background music |
+| Auto-resume | Unfinished games are saved and restored next launch |
+| Cartoon avatars | Every dialog has a hand-drawn character (assets in `avatar/`) |
+| No restrictions | No activation code, no locked features, no move or time limits |
+| 4 UI languages | 中文 / English / 日本語 / 한국어, switchable from the main window; first launch follows the system language (English if unsupported) |
 
-| 让子 | 天梯结算 |
+| Handicap | Ladder result |
 | --- | --- |
-| ![让子](screenshots/02-handicap.png) | ![天梯](screenshots/03-ladder.png) |
+| ![Handicap](screenshots/02-handicap.png) | ![Ladder](screenshots/03-ladder.png) |
 
-## 下载
+## Download
 
-到 [Releases](https://github.com/alinwo/weiqi-ai/releases) 下载最新版：
+Grab the latest build from [Releases](https://github.com/alinwo/weiqi-ai/releases):
 
-| 文件 | 大小 | 说明 |
+| File | Size | Contents |
 | --- | --- | --- |
-| `weiqi-ai-v2.9-single.exe` | 约 102 MB | **单文件版（推荐）**：一个 exe 含 KataGo 引擎、神经网络权重、音效、头像，首次运行自解压 |
-| `weiqi-ai-v2.5-lite.zip` | 约 4 MB | 精简包：主程序 + 音效 + 头像，只用内置引擎，不含 KataGo |
+| `weiqi-ai-v2.9-single.exe` | ~102 MB | **Single-file build (recommended)** — one exe with KataGo, weights, sounds, avatars |
+| `weiqi-ai-v2.5-lite.zip` | ~4 MB | Lite package: binary + sounds + avatars, built-in engine only |
 
-单文件版直接双击，不用解压。首次运行会在 `%LOCALAPPDATA%\WeiqiAI` 准备组件（约 5 秒，有进度条），战绩和设置存在 `%APPDATA%\GoApp`；想彻底卸载就删这两个目录。
+The single-file build needs no unzipping: just double-click it. On first run it prepares its
+components in `%LOCALAPPDATA%\WeiqiAI` (~5 s, progress bar shown); ratings and settings live in
+`%APPDATA%\GoApp`. Delete those two folders to remove everything.
 
-> 首次运行时 Windows SmartScreen 可能提示"未知发布者"——个人开发的软件没有购买代码签名证书（一年上千元），点「更多信息 → 仍要运行」即可，只提示一次。个别杀毒软件对"自解压"型程序会有误报，介意可用源码自行编译。
+> Windows SmartScreen may warn about an unknown publisher on first run. The software is not
+> code-signed (a certificate costs over a thousand dollars a year). Click **More info → Run anyway**;
+> the prompt appears only once. Some antivirus products flag self-extracting executables as a false
+> positive; build from source if that bothers you.
 
-## 怎么玩
+## How to play
 
 ```
-选难度 → 点棋盘落子 → 电脑自动应手
-悔棋：你和电脑各退一步
-终局：双方都停一手后结算，棋盘上直接标出地盘
+Pick a level → click the board to place a stone → the computer answers automatically
+Undo: takes back one move from each side
+End game: both sides pass, then score — territory is marked on the board
 ```
 
-详细操作（含贴目、让子、天梯、常见问题）见 [使用手册.txt](使用手册.txt)。
+Changing the UI language: the drop-down at the right end of the status line. The whole window
+follows immediately — buttons, dialogs, messages, rank and badge names, the ladder bar and the
+board hints — without restarting and without clearing the game in progress.
 
-| 打赏入口 | 关于窗口 |
+Full manual (komi, handicap, ladder, FAQ) — in Chinese — is in [使用手册.txt](使用手册.txt).
+
+| Donation window | About |
 | --- | --- |
-| ![打赏](screenshots/04-donate.png) | ![关于](screenshots/05-about.png) |
+| ![Donate](screenshots/04-donate.png) | ![About](screenshots/05-about.png) |
 
-## 从源码编译
+## Build from source
 
-需要 .NET Framework 4.x（Win10 / Win11 自带），**不需要安装 Visual Studio**。
+Requires .NET Framework 4.x (bundled with Windows 10/11). **No Visual Studio needed.**
 
 ```powershell
-pwsh -File tools/build.ps1        # 编主程序 围棋人机对战.exe
-pwsh -File tools/make_single.ps1  # 打成单文件版（需本机已有 C:\KataGo）
+pwsh -File tools/build.ps1        # main program -> 围棋人机对战.exe
+pwsh -File tools/make_single.ps1  # single-file build (expects C:\KataGo on this machine)
 ```
 
-`build.ps1` 会编出 `围棋人机对战.exe`；`make_single.ps1` 把主程序连同 KataGo 引擎、权重、音效、头像一起塞进一个 exe（引导器源码在 `src_boot/Boot.cs`）。
+`build.ps1` produces `围棋人机对战.exe`; `make_single.ps1` packs it together with KataGo, the
+weights, sounds and avatars into a single exe (bootstrapper source: `src_boot/Boot.cs`).
 
-源码结构：`src/` 是主程序全部 C# 代码（15 个文件，约 1 万行），`src_boot/` 是单文件版引导器，`tools/` 是构建脚本，`avatar/` 与 `sound/` 是美术音效素材。
+Source layout: `src/` holds the main C# code (16 files, ~10k lines), `src_boot/` the single-file
+bootstrapper, `tools/` the build scripts, `avatar/` and `sound/` the art and audio assets.
 
-## 授权
+## License
 
-这个程序是我一个人做的：AI 引擎、棋盘、天梯、音效、卡通形象全是自己写、自己画的。
-源码在这里公开，方便查看、学习和二次开发。
+This program is written by one person: the AI engine, the board, the ladder, the sounds and the
+cartoon characters are all my own work. The source is published here for reading, learning and
+further development.
 
-- **个人使用**：免费，全功能，不需要任何授权码。
-- **二次开发**：随便改，保留原作者说明就行。
-- **商业用途**（预装、捆绑、二次销售、商店分发）：需要单独授权。
+- **Personal use**: free, full feature set, no unlock code of any kind.
+- **Fork and modify**: go ahead, just keep the original author credit.
+- **Commercial use** (pre-installation, bundling, resale, app store distribution): separate license required.
 
-> 说明：本项目是 **source-available**（源码公开），采用非商业许可，不是 OSI 意义上的开源许可证。详见 [LICENSE](LICENSE)。
+This project is **source-available** under a non-commercial license — it is not an OSI-approved
+open source license. See [LICENSE](LICENSE).
 
-## 打赏支持
+## Support the project
 
-全部功能免费，不捐一分也能用。觉得好用、想请我喝一杯咖啡的话：
+Every feature is free; you never have to pay anything.
 
-主界面右上角有个橙色「请喝咖啡」按钮。**目前只收数字货币**（收款码、付款链接暂不显示）。
+There is an orange "buy me a coffee" button in the top-right corner of the main window.
+**Crypto only for now** — payment QR codes and payment links are not shown.
 
-### 支持的方式
+### Accepted
 
-| 币种 | 网络 |
+| Token | Network |
 | --- | --- |
-| USDT / USDC | Ethereum（ERC20） |
-| USDT / USDC | Arbitrum One（ARB） |
-| USDT / USDC | BNB Chain（BNB） |
+| USDT / USDC | Ethereum (ERC20) |
+| USDT / USDC | Arbitrum One (ARB) |
+| USDT / USDC | BNB Chain (BNB) |
 
-三条链共用同一个地址，点打赏窗里的「复制地址」即可：
+All three networks share the same address — use the "copy address" button in the dialog:
 
 ```
 0x7B2cC9257BD2cEC8D19ED577FAC69BAab56d1B29
 ```
 
-> ⚠️ 只转 **USDT 或 USDC**，发送时网络要在上表三选一。
-> 币种选错、链选错（比如走了 Tron、Solana），钱都找不回来。
+> ⚠️ Send **USDT or USDC only**, and pick one of the three networks above.
+> A wrong token or a wrong chain (e.g. Tron, Solana) cannot be recovered.
 
-### 换成自己的地址（二改 / 转发的人也用得上）
+### Use your own address (when redistributing)
 
-- 在 exe 同目录放 `donate_crypto.txt`，第一行写自己的钱包地址，就会替换掉上面的默认地址；
-- 不放则显示作者上面的地址。
+- put your wallet address on the first line of `donate_crypto.txt` next to the exe to override the default;
+- otherwise the address above is shown.
 
-另外，在 GitHub 上点个 ⭐ Star 也是支持。
+A ⭐ Star on GitHub helps too.
 
-## 第三方组件
+## Third-party components
 
-KataGo 引擎与神经网络权重按 MIT / CC0 许可分发，详见 [第三方说明.txt](第三方说明.txt)。
+KataGo engine and neural network weights are distributed under MIT / CC0.
+See [第三方说明.txt](第三方说明.txt).
 
 ---
 
-版本 **v2.9** · 2026-12 · 完整开发记录见 [DEVELOPMENT.md](DEVELOPMENT.md)
+Version **v2.9** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)
