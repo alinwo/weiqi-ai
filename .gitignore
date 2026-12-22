@@ -33,6 +33,9 @@ args.log
 tools/katago.txt
 tools/*.png
 
+# 构建中间产物（单文件版打包用）
+/build/
+
 # tools 下只保留可复现的构建与截图脚本，其余都是本机开发时的临时脚本
 /tools/*
 !/tools/build.ps1
@@ -42,3 +45,4 @@ tools/*.png
 !/tools/about_shot.ps1
 !/tools/gen_audio.py
 !/tools/gen_sfx.py
+!/tools/make_single.ps1

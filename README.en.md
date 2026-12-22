@@ -5,6 +5,10 @@ No installer, no network, no registry writes.
 
 **Every feature is free** — no activation code, no trial limits, no account.
 
+**Single-file build**: the download is one exe that already contains the KataGo engine, the
+neural net weights, all sounds and avatars. On first launch it unpacks them to your machine
+(~5 s, with a progress bar), and every launch after that is instant.
+
 English | [简体中文](README.md)
 
 ![Main window](screenshots/01-main.png)
@@ -18,9 +22,9 @@ Built for people who want a game whenever they feel like it, without signing up 
 watched online. Also works well as a first opponent for kids — full games, no account, no ads.
 
 - **Fully offline** — no network access, no account, no game records uploaded
-- **Portable** — green build, unzip and run; delete the folder to uninstall
+- **One file** — a single ~102 MB exe containing the professional engine and weights
+- **Portable** — no registry writes, no admin rights; delete the unpack folder to uninstall
 - **Windows 7+** — no .NET install required, the system runtime is enough
-- **Tiny** — the main executable is 110 KB, the lite package is 4 MB
 
 ## Features
 
@@ -44,18 +48,21 @@ watched online. Also works well as a first opponent for kids — full games, no 
 
 ## Download
 
-Grab a build from [Releases](https://github.com/alinwo/weiqi-ai/releases):
+Grab the latest build from [Releases](https://github.com/alinwo/weiqi-ai/releases):
 
 | File | Size | Contents |
 | --- | --- | --- |
-| `weiqi-ai-v2.5-full.zip` | ~105 MB | Includes KataGo engine and neural net weights (professional level) |
-| `weiqi-ai-v2.5-lite.zip` | ~4 MB | Binary + sounds + avatars, built-in engine only |
+| `weiqi-ai-v2.6-single.exe` | ~102 MB | **Single-file build (recommended)** — one exe with KataGo, weights, sounds, avatars |
+| `weiqi-ai-v2.5-lite.zip` | ~4 MB | Lite package: binary + sounds + avatars, built-in engine only |
 
-Double-click `围棋人机对战.exe` (the file name is Chinese; it means "Human vs AI Go").
+The single-file build needs no unzipping: just double-click it. On first run it prepares its
+components in `%LOCALAPPDATA%\WeiqiAI` (~5 s, progress bar shown); ratings and settings live in
+`%APPDATA%\GoApp`. Delete those two folders to remove everything.
 
 > Windows SmartScreen may warn about an unknown publisher on first run. The software is not
 > code-signed (a certificate costs over a thousand dollars a year). Click **More info → Run anyway**;
-> the prompt appears only once.
+> the prompt appears only once. Some antivirus products flag self-extracting executables as a false
+> positive; build from source if that bothers you.
 
 ## How to play
 
@@ -76,13 +83,15 @@ Full manual (komi, handicap, ladder, FAQ) — in Chinese — is in [使用手册
 Requires .NET Framework 4.x (bundled with Windows 10/11). **No Visual Studio needed.**
 
 ```powershell
-pwsh -File tools/build.ps1
+pwsh -File tools/build.ps1        # main program -> 围棋人机对战.exe
+pwsh -File tools/make_single.ps1  # single-file build (expects C:\KataGo on this machine)
 ```
 
-This produces `围棋人机对战.exe`. The full compiler command line is in [编译说明.txt](编译说明.txt).
+`make_single.ps1` packs the program together with KataGo, the weights, sounds and avatars into
+a single exe; the bootstrapper source is `src_boot/Boot.cs`.
 
-Source layout: `src/` holds all C# code (15 files, ~10k lines), `tools/` the build and test
-scripts, `avatar/` and `sound/` the art and audio assets.
+Source layout: `src/` holds the main C# code (15 files, ~10k lines), `src_boot/` the single-file
+bootstrapper, `tools/` the build scripts, `avatar/` and `sound/` the art and audio assets.
 
 ## License
 
@@ -117,4 +126,4 @@ See [第三方说明.txt](第三方说明.txt).
 
 ---
 
-Version **v2.5** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)
+Version **v2.6** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)

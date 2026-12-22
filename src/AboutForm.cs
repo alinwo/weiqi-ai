@@ -28,7 +28,7 @@ namespace GoApp
             Controls.Add(title);
 
             Label ver = new Label();
-            ver.Text = "v2.5　单机围棋 AI 陪练 · Windows";
+            ver.Text = "v2.6　单机围棋 AI 陪练 · Windows";
             ver.ForeColor = Color.FromArgb(120, 112, 100);
             ver.SetBounds(26, 56, 380, 20);
             Controls.Add(ver);
@@ -48,10 +48,10 @@ namespace GoApp
             body.SetBounds(24, 178, 552, 420);
             body.ForeColor = Color.FromArgb(52, 50, 46);
             body.Text =
-                "一款完全离线运行的围棋程序：双击即用，免安装、不写注册表，Win7 以上系统自带运行库。\r\n" +
+                "一款完全离线运行的围棋程序：双击即用，免安装、不写注册表；单文件版首次运行会自动准备组件。\r\n" +
                 "\r\n" +
                 "· 内置自研 AI 引擎，10 档难度，从入门到业余高段\r\n" +
-                "· 可选 KataGo 引擎（安装包内自带），最高档为职业棋手水平\r\n" +
+                "· 内置 KataGo 引擎（程序自带），最高档为职业棋手水平\r\n" +
                 "· 19 路标准棋盘，中国规则数子，贴目 0~50 目可调\r\n" +
                 "· 让子 2~9 子（标准星位预置，白先，贴目自动归 0），职业 AI 也能让\r\n" +
                 "· 终局精算，并在棋盘上标出地盘归属与被判死的棋子\r\n" +

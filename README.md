@@ -4,6 +4,8 @@
 
 **全部功能免费开放**，没有激活码、没有试用限制、不用注册账号。
 
+**单文件版**：下载下来只有一个 exe，里面装好了 KataGo 引擎、神经网络权重、音效和头像。第一次双击时它自己把这些东西准备到本机（约 5 秒，带进度条），之后每次都是秒开。
+
 简体中文 | [English](README.en.md)
 
 ![主界面](screenshots/01-main.png)
@@ -15,9 +17,9 @@
 适合随时想下一盘、又不想上网被人围观的人；也适合给孩子当入门陪练——整盘下完、不用注册、不弹广告。
 
 - **完全离线**：不联网、不注册账号、不上传棋谱
-- **免安装**：绿色版，解压双击就能玩；不想要了整个文件夹删掉
+- **单文件**：一个 exe 就是全部，约 102 MB，含职业引擎与权重
+- **免安装**：不写注册表、不需要管理员权限；不想要了删掉解压目录即可
 - **Win7 以上**：不需要装 .NET，系统自带运行库
-- **体积小**：主程序 110 KB，精简包 4 MB
 
 ## 功能
 
@@ -41,16 +43,16 @@
 
 ## 下载
 
-到 [Releases](https://github.com/alinwo/weiqi-ai/releases) 下载：
+到 [Releases](https://github.com/alinwo/weiqi-ai/releases) 下载最新版：
 
 | 文件 | 大小 | 说明 |
 | --- | --- | --- |
-| `weiqi-ai-v2.5-full.zip` | 约 105 MB | 完整包：含 KataGo 引擎与神经网络权重，最高档职业水平 |
-| `weiqi-ai-v2.5-lite.zip` | 约 4 MB | 精简包：主程序 + 音效 + 头像，只用内置引擎 |
+| `weiqi-ai-v2.6-single.exe` | 约 102 MB | **单文件版（推荐）**：一个 exe 含 KataGo 引擎、神经网络权重、音效、头像，首次运行自解压 |
+| `weiqi-ai-v2.5-lite.zip` | 约 4 MB | 精简包：主程序 + 音效 + 头像，只用内置引擎，不含 KataGo |
 
-解压后双击 `围棋人机对战.exe`。
+单文件版直接双击，不用解压。首次运行会在 `%LOCALAPPDATA%\WeiqiAI` 准备组件（约 5 秒，有进度条），战绩和设置存在 `%APPDATA%\GoApp`；想彻底卸载就删这两个目录。
 
-> 首次运行时 Windows SmartScreen 可能提示"未知发布者"——个人开发的软件没有购买代码签名证书（一年上千元），点「更多信息 → 仍要运行」即可，只提示一次。
+> 首次运行时 Windows SmartScreen 可能提示"未知发布者"——个人开发的软件没有购买代码签名证书（一年上千元），点「更多信息 → 仍要运行」即可，只提示一次。个别杀毒软件对"自解压"型程序会有误报，介意可用源码自行编译。
 
 ## 怎么玩
 
@@ -71,12 +73,13 @@
 需要 .NET Framework 4.x（Win10 / Win11 自带），**不需要安装 Visual Studio**。
 
 ```powershell
-pwsh -File tools/build.ps1
+pwsh -File tools/build.ps1        # 编主程序 围棋人机对战.exe
+pwsh -File tools/make_single.ps1  # 打成单文件版（需本机已有 C:\KataGo）
 ```
 
-会编出 `围棋人机对战.exe`。手工编译的完整命令行见 [编译说明.txt](编译说明.txt)。
+`build.ps1` 会编出 `围棋人机对战.exe`；`make_single.ps1` 把主程序连同 KataGo 引擎、权重、音效、头像一起塞进一个 exe（引导器源码在 `src_boot/Boot.cs`）。
 
-源码结构：`src/` 是全部 C# 代码（15 个文件，约 1 万行），`tools/` 是构建与测试脚本，`avatar/` 与 `sound/` 是美术音效素材。
+源码结构：`src/` 是主程序全部 C# 代码（15 个文件，约 1 万行），`src_boot/` 是单文件版引导器，`tools/` 是构建脚本，`avatar/` 与 `sound/` 是美术音效素材。
 
 ## 授权
 
@@ -112,4 +115,4 @@ KataGo 引擎与神经网络权重按 MIT / CC0 许可分发，详见 [第三方
 
 ---
 
-版本 **v2.5** · 2026-12 · 完整开发记录见 [DEVELOPMENT.md](DEVELOPMENT.md)
+版本 **v2.6** · 2026-12 · 完整开发记录见 [DEVELOPMENT.md](DEVELOPMENT.md)
