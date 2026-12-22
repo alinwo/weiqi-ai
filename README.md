@@ -35,7 +35,7 @@ watched online. Also works well as a first opponent for kids — full games, no 
 | Feature | Notes |
 | --- | --- |
 | 10 levels | Built-in engine, optionally KataGo (professional strength), all unlocked |
-| Handicap 2–9 stones | Standard star points, White moves first, komi set to 0 |
+| Handicap 2–18 stones | 2–9 on standard star points, White moves first, komi 0; 10–18 fills extra points |
 | Komi 0–50 | 0.5 step, Chinese rules |
 | Precise scoring | Territory ownership and dead stones marked directly on the board |
 | Undo / pass / estimate | Take back a move, skip a turn, check who is ahead |
@@ -57,7 +57,7 @@ Grab the latest build from [Releases](https://github.com/alinwo/weiqi-ai/release
 
 | File | Size | Contents |
 | --- | --- | --- |
-| `weiqi-ai-v2.9-single.exe` | ~102 MB | **Single-file build (recommended)** — one exe with KataGo, weights, sounds, avatars |
+| `weiqi-ai-v2.10-single.exe` | ~102 MB | **Single-file build (recommended)** — one exe with KataGo, weights, sounds, avatars |
 
 The single-file build needs no unzipping: just double-click it. On first run it prepares its
 components in `%LOCALAPPDATA%\WeiqiAI` (~5 s, progress bar shown); ratings and settings live in
@@ -152,4 +152,4 @@ See [第三方说明.txt](第三方说明.txt).
 
 ---
 
-Version **v2.9** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)
+Version **v2.10** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)

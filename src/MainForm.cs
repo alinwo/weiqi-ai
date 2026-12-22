@@ -148,7 +148,7 @@ namespace GoApp
             numKomi.ValueChanged += new EventHandler(OnKomiChanged);
             top.Controls.Add(numKomi);
 
-            // 让子：0 = 不让子（黑先，贴 7.5）；2~9 = 黑方预置让子，白先、贴目默认 0
+            // 让子：0 = 不让子（黑先，贴 7.5）；2~18 = 黑方预置让子，白先、贴目默认 0（2~9 星位，10~18 非标准超让子）
             Label lhLab = new Label();
             lhLab.Text = "让子";
             lhLab.SetBounds(538, 14, 72, 22);
@@ -156,7 +156,7 @@ namespace GoApp
 
             numHandicap = new NumericUpDown();
             numHandicap.Minimum = 0m;
-            numHandicap.Maximum = 9m;
+            numHandicap.Maximum = 18m;
             numHandicap.Increment = 1m;
             numHandicap.Value = 0m;
             numHandicap.SetBounds(612, 10, 52, 26);
@@ -335,7 +335,7 @@ namespace GoApp
                 if (startHandicap >= 2)
                 {
                     suppressHc = true;                       // 只改显示值，开局统一交给下面的 NewGame
-                    numHandicap.Value = Math.Min(9, startHandicap);
+                    numHandicap.Value = Math.Min(18, startHandicap);
                     numKomi.Value = 0m;
                     suppressHc = false;
                 }
@@ -1329,7 +1329,7 @@ namespace GoApp
             // 让子也一起还原：先设让子框（抑制它自己的自动开局/改贴目），再设贴目
             int hcp = saved.Length > 4 ? (int)saved[4] : 0;
             suppressHc = true;
-            try { numHandicap.Value = hcp; }
+            try { numHandicap.Value = Math.Min(18, Math.Max(0, hcp)); }
             finally { suppressHc = false; }
             handicap = hcp == 1 ? 0 : hcp;
             handicapPts.Clear();

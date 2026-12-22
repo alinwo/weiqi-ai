@@ -325,8 +325,8 @@ namespace GoApp
 
             // ---------------- 关于 ----------------
             A("关于 · 围棋人机对战", "About · Weiqi vs AI", "情報 · 囲碁 対AI", "정보 · 바둑 vs AI");
-            A("v2.9　单机围棋 AI 陪练 · Windows", "v2.9　Offline Go AI partner · Windows",
-                "v2.9　オフライン囲碁AI · Windows", "v2.9　오프라인 바둑 AI · Windows");
+            A("v2.10　单机围棋 AI 陪练 · Windows", "v2.10　Offline Go AI partner · Windows",
+                "v2.10　オフライン囲碁AI · Windows", "v2.10　오프라인 바둑 AI · Windows");
             A("我是这盘棋的陪练，你下的每一手我都认真应。\n赢了攒星星、涨天梯分，输了星星一颗不扣。\n不用联网，随时能下。",
                 "I am your practice partner here: every move you make gets a real answer.\nWin to collect stars and climb the ladder — losing never costs you a star.\nNo internet needed, play any time.",
                 "この対局の練習相手です。あなたの一手一手に真剣に応えます。\n勝てば星が増え天梯も上がる。負けても星は減りません。\nネット不要、いつでもどうぞ。",
@@ -335,7 +335,7 @@ namespace GoApp
               "· 内置自研 AI 引擎，10 档难度，从入门到业余高段\r\n" +
               "· 内置 KataGo 引擎（程序自带），最高档为职业棋手水平\r\n" +
               "· 19 路标准棋盘，中国规则数子，贴目 0~50 目可调\r\n" +
-              "· 让子 2~9 子（标准星位预置，白先，贴目自动归 0），职业 AI 也能让\r\n" +
+              "· 让子 2~18 子（2~9 走标准星位，白先，贴目自动归 0），职业 AI 也能让\r\n" +
               "· 终局精算，并在棋盘上标出地盘归属与被判死的棋子\r\n" +
               "· 悔棋、停一手、形势判断、三套棋盘皮肤、背景音乐与音效\r\n" +
               "· 星星段位、徽章墙、天梯分与全国排名，每盘自动结算\r\n" +
@@ -352,7 +352,7 @@ namespace GoApp
                 "· Built-in AI engine, 10 levels from beginner to strong amateur\r\n" +
                 "· Built-in KataGo engine (bundled) — top level plays like a pro\r\n" +
                 "· Standard 19x19 board, Chinese scoring, komi adjustable 0–50\r\n" +
-                "· Handicap 2–9 stones (standard star points, White first, komi 0), even against the pro AI\r\n" +
+                "· Handicap 2–18 stones (2–9 on star points, White first, komi 0), even against the pro AI\r\n" +
                 "· Exact endgame scoring with territory and dead-stone marks on the board\r\n" +
                 "· Undo, pass, position estimate, three board skins, music and sound effects\r\n" +
                 "· Star ranks, badge wall, ladder points and national ranking, settled every game\r\n" +
@@ -369,7 +369,7 @@ namespace GoApp
                 "· 自社開発 AI エンジン内蔵、10 段階（入門〜アマ高段）\r\n" +
                 "· KataGo エンジン内蔵（同梱）、最上位はプロ棋士レベル\r\n" +
                 "· 19 路盤、中国ルール、コミ 0〜50 調整可\r\n" +
-                "· 置石 2〜9 子（星に配置・白番・コミ 0）、プロ AI でも可能\r\n" +
+                "· 置石 2〜18 子（2〜9 は星・白番・コミ 0）、プロ AI でも可能\r\n" +
                 "· 終局精算、地と死石を盤上に表示\r\n" +
                 "· 待った、パス、形勢判断、盤色 3 種、BGM と効果音\r\n" +
                 "· 星・段位、バッジ、天梯ポイントと全国ランキング、毎局自動計算\r\n" +
@@ -386,7 +386,7 @@ namespace GoApp
                 "· 자체 개발 AI 엔진 내장, 10단계(입문~아마 고단)\r\n" +
                 "· KataGo 엔진 내장(동봉), 최상위는 프로 수준\r\n" +
                 "· 19줄 표준 바둑판, 중국 규칙 집계산, 덤 0~50 조절\r\n" +
-                "· 접바둑 2~9점(화점 배치, 백 선수, 덤 0), 프로 AI와도 가능\r\n" +
+                "· 접바둑 2~18점(2~9는 화점, 백 선수, 덤 0), 프로 AI와도 가능\r\n" +
                 "· 종국 정밀 계산, 집과 죽은 돌을 판 위에 표시\r\n" +
                 "· 무르기, 패스, 형세 판단, 테마 3종, 배경음악과 효과음\r\n" +
                 "· 별·단계, 배지 벽, 레더 점수와 전국 순위, 매 대국 자동 정산\r\n" +
