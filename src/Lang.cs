@@ -338,7 +338,7 @@ namespace GoApp
               "· 19 路标准棋盘，中国规则数子，贴目 0~50 目可调\r\n" +
               "· 让子 2~18 子（2~9 走标准星位，白先，贴目自动归 0），职业 AI 也能让\r\n" +
               "· 终局精算，并在棋盘上标出地盘归属与被判死的棋子\r\n" +
-              "· 悔棋、停一手、形势判断、三套棋盘皮肤、背景音乐与音效\r\n" +
+              "· 悔棋、停一手、形势判断、四套棋盘皮肤、背景音乐与音效\r\n" +
               "· 星星段位、徽章墙、天梯分与全国排名，每盘自动结算\r\n" +
               "· 没下完的棋自动保存，下次打开能接着下\r\n" +
               "· 全部功能免费开放：没有激活码、没有试用限制、不用注册\r\n\r\n" +
@@ -355,7 +355,7 @@ namespace GoApp
                 "· Standard 19x19 board, Chinese scoring, komi adjustable 0–50\r\n" +
                 "· Handicap 2–18 stones (2–9 on star points, White first, komi 0), even against the pro AI\r\n" +
                 "· Exact endgame scoring with territory and dead-stone marks on the board\r\n" +
-                "· Undo, pass, position estimate, three board skins, music and sound effects\r\n" +
+                "· Undo, pass, position estimate, four board skins, music and sound effects\r\n" +
                 "· Star ranks, badge wall, ladder points and national ranking, settled every game\r\n" +
                 "· Unfinished games are saved and can be resumed next time\r\n" +
                 "· Every feature free: no activation code, no trial limits, no sign-up\r\n\r\n" +
@@ -372,7 +372,7 @@ namespace GoApp
                 "· 19 路盤、中国ルール、コミ 0〜50 調整可\r\n" +
                 "· 置石 2〜18 子（2〜9 は星・白番・コミ 0）、プロ AI でも可能\r\n" +
                 "· 終局精算、地と死石を盤上に表示\r\n" +
-                "· 待った、パス、形勢判断、盤色 3 種、BGM と効果音\r\n" +
+                "· 待った、パス、形勢判断、盤色 4 種、BGM と効果音\r\n" +
                 "· 星・段位、バッジ、天梯ポイントと全国ランキング、毎局自動計算\r\n" +
                 "· 未完了の対局は自動保存、次回続きから\r\n" +
                 "· 全機能無料：認証コードなし、試用制限なし、登録不要\r\n\r\n" +
@@ -389,7 +389,7 @@ namespace GoApp
                 "· 19줄 표준 바둑판, 중국 규칙 집계산, 덤 0~50 조절\r\n" +
                 "· 접바둑 2~18점(2~9는 화점, 백 선수, 덤 0), 프로 AI와도 가능\r\n" +
                 "· 종국 정밀 계산, 집과 죽은 돌을 판 위에 표시\r\n" +
-                "· 무르기, 패스, 형세 판단, 테마 3종, 배경음악과 효과음\r\n" +
+                "· 무르기, 패스, 형세 판단, 테마 4종, 배경음악과 효과음\r\n" +
                 "· 별·단계, 배지 벽, 레더 점수와 전국 순위, 매 대국 자동 정산\r\n" +
                 "· 끝나지 않은 대국은 자동 저장, 다음에 이어서\r\n" +
                 "· 모든 기능 무료: 인증 코드 없음, 체험 제한 없음, 가입 없음\r\n\r\n" +
