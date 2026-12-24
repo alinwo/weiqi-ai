@@ -12,6 +12,8 @@ namespace GoApp
         public static bool AutoAbout = false;
         /// <summary>--stats 启动参数：开窗后直接弹战绩窗（截图与自检用）。</summary>
         public static bool AutoStats = false;
+        /// <summary>--skin N 启动参数：开局用第 N 套皮肤（0~3，截图与自检用）。</summary>
+        public static int StartSkin = -1;
 
         [STAThread]
         static int Main(string[] args)
@@ -30,6 +32,7 @@ namespace GoApp
                 else if (args[i] == "--donate") AutoDonate = true;
                 else if (args[i] == "--about") AutoAbout = true;
                 else if (args[i] == "--stats") AutoStats = true;
+                else if (args[i] == "--skin" && i + 1 < args.Length) int.TryParse(args[i + 1], out StartSkin);
             }
 
             Application.EnableVisualStyles();

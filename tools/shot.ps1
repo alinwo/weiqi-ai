@@ -17,6 +17,7 @@ public class W {
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
   [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int cx, int cy, uint flags);
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
   public static readonly IntPtr TOPMOST = new IntPtr(-1);
   public static readonly IntPtr NOTOPMOST = new IntPtr(-2);
 }
@@ -34,6 +35,8 @@ if ($h -eq [IntPtr]::Zero) { "NO WINDOW"; exit 1 }
 Start-Sleep -Milliseconds 500
 
 function Snap([string]$path) {
+  [W]::SetCursorPos(3, 3) | Out-Null   # 鼠标移出棋盘，免得悬停预览混进截图
+  Start-Sleep -Milliseconds 200
   $r = New-Object W+RECT
   [W]::GetWindowRect($h, [ref]$r) | Out-Null
   # 去掉 Windows 10/11 窗口阴影留白，只截客户区

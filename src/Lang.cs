@@ -266,6 +266,7 @@ namespace GoApp
             A("榉木经典", "Beech", "ブナ", "너도밤나무");
             A("墨玉深色", "Jade", "墨玉", "흑옥");
             A("青瓷浅绿", "Celadon", "青磁", "청자");
+            A("深海夜色", "Deep Sea", "深海", "심해");
 
             // ---------------- 天梯条 ----------------
             A("天梯分", "Ladder", "天梯ポイント", "레더 점수");
@@ -325,8 +326,8 @@ namespace GoApp
 
             // ---------------- 关于 ----------------
             A("关于 · 围棋人机对战", "About · Weiqi vs AI", "情報 · 囲碁 対AI", "정보 · 바둑 vs AI");
-            A("v2.10　单机围棋 AI 陪练 · Windows", "v2.10　Offline Go AI partner · Windows",
-                "v2.10　オフライン囲碁AI · Windows", "v2.10　오프라인 바둑 AI · Windows");
+            A("v2.11　单机围棋 AI 陪练 · Windows", "v2.11　Offline Go AI partner · Windows",
+                "v2.11　オフライン囲碁AI · Windows", "v2.11　오프라인 바둑 AI · Windows");
             A("我是这盘棋的陪练，你下的每一手我都认真应。\n赢了攒星星、涨天梯分，输了星星一颗不扣。\n不用联网，随时能下。",
                 "I am your practice partner here: every move you make gets a real answer.\nWin to collect stars and climb the ladder — losing never costs you a star.\nNo internet needed, play any time.",
                 "この対局の練習相手です。あなたの一手一手に真剣に応えます。\n勝てば星が増え天梯も上がる。負けても星は減りません。\nネット不要、いつでもどうぞ。",

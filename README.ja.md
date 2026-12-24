@@ -56,7 +56,7 @@
 
 | ファイル | サイズ | 内容 |
 | --- | --- | --- |
-| `weiqi-ai-v2.10-single.exe` | 約 102 MB | **単一ファイル版（推奨）**：KataGo、重み、効果音、アバターが入った exe 1 個 |
+| `weiqi-ai-v2.11-single.exe` | 約 102 MB | **単一ファイル版（推奨）**：KataGo、重み、効果音、アバターが入った exe 1 個 |
 
 単一ファイル版は解凍不要、ダブルクリックするだけ。初回起動時に
 `%LOCALAPPDATA%\WeiqiAI` に部品を展開し（約 5 秒、進捗バーあり）、戦績と設定は
@@ -154,4 +154,4 @@ KataGo エンジンとニューラルネットの重みは MIT / CC0 ライセ�
 
 ---
 
-バージョン **v2.10** · 2026 年 12 月 · 開発記録は [DEVELOPMENT.md](DEVELOPMENT.md)
+バージョン **v2.11** · 2026 年 12 月 · 開発記録は [DEVELOPMENT.md](DEVELOPMENT.md)

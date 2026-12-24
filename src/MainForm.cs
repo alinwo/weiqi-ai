@@ -279,12 +279,17 @@ namespace GoApp
             boardPanel = new BoardPanel();
             boardPanel.Board = board;
             boardPanel.MouseDown += new MouseEventHandler(OnBoardClick);
+            boardPanel.MouseMove += new MouseEventHandler(OnBoardHover);
+            boardPanel.MouseLeave += new EventHandler(OnBoardLeave);
             boardPanel.SetBounds(0, 120, ClientSize.Width, ClientSize.Height - 120 - 26 - 54);
             Controls.Add(boardPanel);
 
             ladder = new LadderPanel();
 
             statusStrip = new StatusStrip();
+            statusStrip.BackColor = Color.FromArgb(246, 247, 250);
+            statusStrip.ForeColor = Color.FromArgb(70, 78, 92);
+            statusStrip.SizingGrip = false;
             lblInfo = new ToolStripStatusLabel();
             lblInfo.Text = Lang.F("中国规则 · 贴目 {0:0.0} · 点击棋盘落子", komi);
             statusStrip.Items.Add(lblInfo);
@@ -315,6 +320,14 @@ namespace GoApp
 
             top.BringToFront();
 
+            // 顶栏自绘：浅色渐变 + 一条细分割线，替掉系统默认灰底
+            top.Paint += new PaintEventHandler(OnTopPaint);
+            // 按钮统一成现代扁平样式（打赏按钮保持自己的暖色）
+            foreach (Button b in new Button[] { btnNew, btnPass, btnUndo, btnScore, btnEnd, btnAbout, btnStats })
+            {
+                if (b != null) StyleBtn(b);
+            }
+
             cboLevel.SelectedIndexChanged += new EventHandler(OnLevelChanged);
             cboColor.SelectedIndexChanged += new EventHandler(OnColorChanged);
             chkPro.CheckedChanged += new EventHandler(OnProChanged);
@@ -332,6 +345,8 @@ namespace GoApp
                     Application.DoEvents();
                 }
                 if (startPro && !chkPro.Checked) chkPro.Checked = true;   // 命令行 --pro：先把引擎叫起来
+                if (Program.StartSkin >= 0 && cboSkin != null)
+                    cboSkin.SelectedIndex = Math.Min(Program.StartSkin, BoardPanel.Skins.Length - 1);
                 if (startHandicap >= 2)
                 {
                     suppressHc = true;                       // 只改显示值，开局统一交给下面的 NewGame
@@ -701,6 +716,70 @@ namespace GoApp
             if (p.Length == 0) return p;
             if (Path.IsPathRooted(p)) return p;
             return Path.GetFullPath(Path.Combine(Application.StartupPath, p));
+        }
+
+        /// <summary>顶栏背景：上浅下略深的光照渐变 + 底边分割线。</summary>
+        private void OnTopPaint(object sender, PaintEventArgs e)
+        {
+            Rectangle r = panelTop.ClientRectangle;
+            if (r.Width <= 0 || r.Height <= 0) return;
+            using (LinearGradientBrush b = new LinearGradientBrush(r,
+                Color.FromArgb(253, 253, 254), Color.FromArgb(237, 240, 246), 90f))
+            {
+                e.Graphics.FillRectangle(b, r);
+            }
+            using (Pen p = new Pen(Color.FromArgb(212, 217, 226)))
+            {
+                e.Graphics.DrawLine(p, 0, r.Height - 1, r.Width, r.Height - 1);
+            }
+        }
+
+        /// <summary>统一的扁平按钮：浅底细边，鼠标经过变蓝灰。</summary>
+        private void StyleBtn(Button b)
+        {
+            Color bg = Color.FromArgb(250, 251, 253);
+            Color bd = Color.FromArgb(206, 212, 222);
+            Color bgHot = Color.FromArgb(231, 238, 249);
+            Color bdHot = Color.FromArgb(148, 176, 216);
+            b.FlatStyle = FlatStyle.Flat;
+            b.FlatAppearance.BorderSize = 1;
+            b.FlatAppearance.BorderColor = bd;
+            b.BackColor = bg;
+            b.ForeColor = Color.FromArgb(38, 44, 56);
+            b.UseVisualStyleBackColor = false;
+            b.Cursor = Cursors.Hand;
+            b.MouseEnter += new EventHandler(delegate
+            {
+                b.BackColor = bgHot;
+                b.FlatAppearance.BorderColor = bdHot;
+            });
+            b.MouseLeave += new EventHandler(delegate
+            {
+                b.BackColor = bg;
+                b.FlatAppearance.BorderColor = bd;
+            });
+        }
+
+        /// <summary>悬停：空交叉点显示半透明预落子，让落点一目了然。</summary>
+        private void OnBoardHover(object sender, MouseEventArgs e)
+        {
+            bool can = !thinking && !gameOver && turn == humanColor;
+            int[] p = can ? boardPanel.HitTest(e.X, e.Y) : null;
+            int nx = p == null ? -1 : p[0];
+            int ny = p == null ? -1 : p[1];
+            if (nx == boardPanel.HoverX && ny == boardPanel.HoverY && boardPanel.NextColor == (can ? humanColor : 0)) return;
+            boardPanel.HoverX = nx;
+            boardPanel.HoverY = ny;
+            boardPanel.NextColor = can ? humanColor : 0;
+            boardPanel.Invalidate();
+        }
+
+        private void OnBoardLeave(object sender, EventArgs e)
+        {
+            if (boardPanel.HoverX < 0 && boardPanel.HoverY < 0) return;
+            boardPanel.HoverX = -1;
+            boardPanel.HoverY = -1;
+            boardPanel.Invalidate();
         }
 
         private void OnBoardClick(object sender, MouseEventArgs e)

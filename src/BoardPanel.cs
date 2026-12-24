@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Drawing.Text;
 using System.IO;
 using System.Threading;
@@ -22,7 +23,7 @@ namespace GoApp
             public Color BlackA, BlackB, BlackRim, WhiteA, WhiteB, WhiteRim, StoneGlow;
         }
 
-        /// <summary>三套皮肤：0 榉木经典、1 墨玉深色、2 青瓷浅绿。</summary>
+        /// <summary>四套皮肤：0 榉木经典、1 墨玉深色、2 青瓷浅绿、3 深海夜色。</summary>
         public static readonly SkinDef[] Skins = new SkinDef[]
         {
             new SkinDef {
@@ -35,7 +36,7 @@ namespace GoApp
                 EdgeOuter = Color.FromArgb(120, 60, 34, 10), EdgeInner = Color.FromArgb(60, 255, 240, 210),
                 Vignette = Color.FromArgb(82, 46, 24, 6),
                 BlackA = Color.FromArgb(96, 98, 104), BlackB = Color.FromArgb(6, 6, 8), BlackRim = Color.FromArgb(150, 0, 0, 0),
-                WhiteA = Color.FromArgb(255, 255, 252), WhiteB = Color.FromArgb(196, 188, 172), WhiteRim = Color.FromArgb(120, 120, 108, 88), StoneGlow = Color.FromArgb(0, 255, 255, 255)
+                WhiteA = Color.FromArgb(255, 255, 253), WhiteB = Color.FromArgb(210, 201, 183), WhiteRim = Color.FromArgb(172, 112, 100, 82), StoneGlow = Color.FromArgb(0, 255, 255, 255)
             },
             new SkinDef {
                 NameZh = "墨玉深色",
@@ -46,8 +47,8 @@ namespace GoApp
                 Star = Color.FromArgb(206, 214, 230), Label = Color.FromArgb(168, 176, 192),
                 EdgeOuter = Color.FromArgb(200, 0, 0, 0), EdgeInner = Color.FromArgb(46, 255, 255, 255),
                 Vignette = Color.FromArgb(120, 0, 0, 0),
-                BlackA = Color.FromArgb(118, 124, 140), BlackB = Color.FromArgb(8, 9, 12), BlackRim = Color.FromArgb(180, 0, 0, 0),
-                WhiteA = Color.FromArgb(250, 252, 255), WhiteB = Color.FromArgb(186, 196, 214), WhiteRim = Color.FromArgb(150, 96, 104, 124), StoneGlow = Color.FromArgb(120, 232, 240, 255)
+                BlackA = Color.FromArgb(92, 98, 112), BlackB = Color.FromArgb(8, 9, 12), BlackRim = Color.FromArgb(180, 0, 0, 0),
+                WhiteA = Color.FromArgb(252, 254, 255), WhiteB = Color.FromArgb(198, 208, 224), WhiteRim = Color.FromArgb(190, 104, 112, 132), StoneGlow = Color.FromArgb(120, 232, 240, 255)
             },
             new SkinDef {
                 NameZh = "青瓷浅绿",
@@ -59,12 +60,24 @@ namespace GoApp
                 EdgeOuter = Color.FromArgb(110, 28, 58, 38), EdgeInner = Color.FromArgb(58, 255, 255, 255),
                 Vignette = Color.FromArgb(58, 24, 52, 32),
                 BlackA = Color.FromArgb(74, 88, 86), BlackB = Color.FromArgb(6, 12, 10), BlackRim = Color.FromArgb(150, 0, 0, 0),
-                WhiteA = Color.FromArgb(253, 253, 246), WhiteB = Color.FromArgb(202, 212, 196), WhiteRim = Color.FromArgb(120, 112, 126, 108), StoneGlow = Color.FromArgb(0, 255, 255, 255)
+                WhiteA = Color.FromArgb(254, 254, 248), WhiteB = Color.FromArgb(214, 222, 208), WhiteRim = Color.FromArgb(172, 100, 116, 98), StoneGlow = Color.FromArgb(0, 255, 255, 255)
+            },
+            new SkinDef {
+                NameZh = "深海夜色",
+                Back = Color.FromArgb(16, 24, 36),
+                Bg1 = Color.FromArgb(36, 56, 80), Bg2 = Color.FromArgb(10, 16, 26),
+                Grain = Color.FromArgb(104, 140, 182), Grain2 = Color.FromArgb(4, 8, 16),
+                Grid = Color.FromArgb(104, 134, 174), Border = Color.FromArgb(162, 192, 230),
+                Star = Color.FromArgb(198, 220, 250), Label = Color.FromArgb(136, 166, 204),
+                EdgeOuter = Color.FromArgb(215, 0, 0, 0), EdgeInner = Color.FromArgb(56, 206, 232, 255),
+                Vignette = Color.FromArgb(132, 0, 0, 0),
+                BlackA = Color.FromArgb(84, 92, 110), BlackB = Color.FromArgb(6, 8, 12), BlackRim = Color.FromArgb(190, 0, 0, 0),
+                WhiteA = Color.FromArgb(250, 252, 255), WhiteB = Color.FromArgb(188, 202, 224), WhiteRim = Color.FromArgb(190, 96, 108, 136), StoneGlow = Color.FromArgb(130, 208, 234, 255)
             }
         };
 
         private int skin;
-        /// <summary>当前皮肤序号（0~2）。切换时重建底纹缓存。</summary>
+        /// <summary>当前皮肤序号（0~3）。切换时重建底纹缓存与棋子缓存。</summary>
         public int Skin
         {
             get { return skin; }
@@ -76,6 +89,7 @@ namespace GoApp
                 if (v == skin && bg != null) return;
                 skin = v;
                 if (bg != null) { bg.Dispose(); bg = null; }
+                DropStoneCache();
                 BackColor = Skins[skin].Back;
                 Invalidate(true);
             }
@@ -89,6 +103,16 @@ namespace GoApp
         private Bitmap bg;
         private int bgW = -1;
         private int bgH = -1;
+
+        // ---------- 棋子模板缓存（立体化绘制一次，之后整盘贴图，避免每颗子重复建画刷） ----------
+        private Bitmap stoneBmpB, stoneBmpW;
+        private int stoneBmpR = -1;
+        private int stoneBmpPad;
+
+        /// <summary>鼠标悬停的交叉点（-1 = 没有），画半透明预落子。</summary>
+        public int HoverX = -1, HoverY = -1;
+        /// <summary>下一手该谁落：0 不预览 / 1 黑 / 2 白。由主界面在轮到自己时设置。</summary>
+        public int NextColor = 0;
 
         private string resultText;
         private bool resultWin;
@@ -202,28 +226,37 @@ namespace GoApp
         protected override void OnResize(EventArgs e)
         {
             base.OnResize(e);
+            DropStoneCache();
             Invalidate(true);
         }
 
-        // ---------- 棋盘底纹：木纹 + 暗角 + 描边，缓存成位图 ----------
+        private void DropStoneCache()
+        {
+            if (stoneBmpB != null) { stoneBmpB.Dispose(); stoneBmpB = null; }
+            if (stoneBmpW != null) { stoneBmpW.Dispose(); stoneBmpW = null; }
+            stoneBmpR = -1;
+        }
+
+        // ---------- 棋盘底纹：木纹 + 年轮 + 斑驳 + 暗角 + 立体板面，缓存成位图 ----------
         private void BuildBackground()
         {
             if (bg != null) { bg.Dispose(); bg = null; }
             int w = Math.Max(1, Width), h = Math.Max(1, Height);
             bg = new Bitmap(w, h);
+            Layout2();
             using (Graphics g = Graphics.FromImage(bg))
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 SkinDef sk = Skins[skin];
-                bool dark = (skin == 1);
+                bool dark = sk.Bg1.GetBrightness() < 0.45f;
                 Rectangle r = new Rectangle(0, 0, w, h);
                 using (LinearGradientBrush lb = new LinearGradientBrush(r, sk.Bg1, sk.Bg2, 38f))
                 {
                     g.FillRectangle(lb, r);
                 }
 
-                // 细木纹
                 Random rnd = new Random(20261221);
+                // 细木纹
                 int lines = Math.Max(40, h / 4);
                 for (int i = 0; i < lines; i++)
                 {
@@ -260,6 +293,68 @@ namespace GoApp
                     }
                 }
 
+                // 年轮弧：几道极淡的同心弧，木料感更足
+                for (int i = 0; i < 5; i++)
+                {
+                    float rw = w * (0.32f + i * 0.16f);
+                    float rh = h * (0.26f + i * 0.15f);
+                    float cx = w * (0.18f + 0.09f * i);
+                    float cy = h * (0.16f + 0.11f * i);
+                    using (Pen ap = new Pen(Color.FromArgb(dark ? 12 : 16, sk.Grain2), 3.5f))
+                    {
+                        g.DrawArc(ap, cx - rw, cy - rh, rw * 2, rh * 2, 200f + i * 9f, 118f);
+                    }
+                }
+
+                // 斑驳（细小的深浅点，仿木料棕眼）
+                int spots = Math.Max(180, (w * h) / 2600);
+                for (int i = 0; i < spots; i++)
+                {
+                    int px = rnd.Next(0, w), py = rnd.Next(0, h);
+                    int al = 4 + rnd.Next(9);
+                    float rx = 0.8f + (float)rnd.NextDouble() * 2.2f;
+                    using (SolidBrush sb = new SolidBrush(Color.FromArgb(al, rnd.Next(2) == 0 ? sk.Grain : sk.Grain2)))
+                    {
+                        g.FillEllipse(sb, px, py, rx, rx * 0.8f);
+                    }
+                }
+
+                // 左上高光带（模拟一盏斜射的灯）
+                PointF p0 = new PointF(0, 0), p1 = new PointF(w, h);
+                using (LinearGradientBrush gloss = new LinearGradientBrush(p0, p1,
+                    Color.FromArgb(dark ? 16 : 26, 255, 250, 235), Color.FromArgb(0, 255, 255, 255)))
+                {
+                    g.FillRectangle(gloss, r);
+                }
+
+                // 棋盘板面立体感：网格区外扩的柔和投影
+                Rectangle grid = new Rectangle(originX, originY, cell * 18, cell * 18);
+                for (int i = 1; i <= 9; i++)
+                {
+                    Rectangle sh = Rectangle.Inflate(grid, i * 2, i * 2);
+                    int a = (int)(26 * (1f - i / 10f));
+                    using (Pen sp2 = new Pen(Color.FromArgb(dark ? a + 6 : a, 0, 0, 0), 2f))
+                    {
+                        g.DrawRectangle(sp2, sh);
+                    }
+                }
+                // 网格区内侧的暗角，让盘面像微微凹进去
+                for (int i = 0; i < 7; i++)
+                {
+                    Rectangle inr = Rectangle.Inflate(grid, -i, -i);
+                    if (inr.Width <= 0 || inr.Height <= 0) break;
+                    int a = (int)(20 * (1f - i / 7f));
+                    using (Pen ip = new Pen(Color.FromArgb(a, 0, 0, 0), 2f))
+                    {
+                        g.DrawRectangle(ip, inr);
+                    }
+                }
+                // 板面内缘亮线
+                using (Pen gl = new Pen(Color.FromArgb(dark ? 40 : 70, 255, 252, 240), 1.4f))
+                {
+                    g.DrawRectangle(gl, grid.X - 1, grid.Y - 1, grid.Width + 2, grid.Height + 2);
+                }
+
                 // 四周压暗（暗角）
                 using (GraphicsPath vp = new GraphicsPath())
                 {
@@ -286,74 +381,156 @@ namespace GoApp
             bgH = h;
         }
 
-        // ---------- 棋子 ----------
-        private void DrawStone(Graphics g, float cx, float cy, float r, int color)
+        // ---------- 棋子：一次性烘焙成立体模板，棋盘上整颗贴图 ----------
+        private void EnsureStoneCache(float r)
         {
-            SkinDef sk = Skins[skin];
-            // 投影
-            using (SolidBrush sh = new SolidBrush(Color.FromArgb(color == 1 ? 80 : 55, 0, 0, 0)))
-            {
-                g.FillEllipse(sh, cx - r * 0.98f, cy - r * 0.86f, r * 2.02f, r * 2.02f);
-            }
+            int rr = (int)Math.Round(r);
+            if (stoneBmpR == rr && stoneBmpB != null && stoneBmpW != null) return;
+            DropStoneCache();
+            stoneBmpR = rr;
+            stoneBmpPad = rr / 3 + 4;
+            stoneBmpB = MakeStone(rr, stoneBmpPad, true);
+            stoneBmpW = MakeStone(rr, stoneBmpPad, false);
+        }
 
-            RectangleF rc = new RectangleF(cx - r, cy - r, r * 2, r * 2);
-            if (color == 1)
+        /// <summary>画一颗立体棋子：接触阴影 + 球面渐变 + 主高光 + 下缘反光 + 边缘环 + 细棕眼。</summary>
+        private Bitmap MakeStone(int r, int pad, bool black)
+        {
+            // 白子在浅木底上看着会比黑子小一圈，按 4.5% 补回来（真实棋具也常做这种视觉补偿）
+            if (!black) r = (int)Math.Round(r * 1.045f);
+            int size = (r + pad) * 2;
+            Bitmap bmp = new Bitmap(size, size);
+            SkinDef sk = Skins[skin];
+            using (Graphics g = Graphics.FromImage(bmp))
             {
-                using (LinearGradientBrush b = new LinearGradientBrush(
-                    new RectangleF(rc.X - 1, rc.Y - 1, rc.Width + 2, rc.Height + 2),
-                    sk.BlackA, sk.BlackB, 55f))
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.CompositingQuality = CompositingQuality.HighQuality;
+                g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                float cx = size / 2f, cy = size / 2f;
+
+                // 接触阴影：三圈偏移递减，落在盘面上
+                float[] offs = new float[] { 0.13f, 0.10f, 0.07f };
+                int[] als = new int[] { 14, 24, 34 };
+                for (int i = 0; i < 3; i++)
                 {
-                    b.SetSigmaBellShape(0.35f);
-                    g.FillEllipse(b, rc);
+                    float rr2 = r * (0.98f - i * 0.02f);
+                    using (SolidBrush sb = new SolidBrush(Color.FromArgb(black ? als[i] + 6 : als[i] + 12, 0, 0, 0)))
+                    {
+                        g.FillEllipse(sb, cx - rr2, cy - rr2 + r * offs[i], rr2 * 2, rr2 * 2);
+                    }
                 }
-                // 高光
+
+                RectangleF body = new RectangleF(cx - r, cy - r, r * 2, r * 2);
+                // 球面主体：中心点偏左上，做出受光面
+                using (GraphicsPath bp = new GraphicsPath())
+                {
+                    bp.AddEllipse(body);
+                    using (PathGradientBrush pb = new PathGradientBrush(bp))
+                    {
+                        pb.CenterPoint = new PointF(cx - r * 0.30f, cy - r * 0.34f);
+                        pb.CenterColor = black ? sk.BlackA : sk.WhiteA;
+                        pb.SurroundColors = new Color[] { black ? sk.BlackB : sk.WhiteB };
+                        pb.FocusScales = new PointF(black ? 0.30f : 0.26f, black ? 0.28f : 0.24f);
+                        g.FillPath(pb, bp);
+                    }
+                }
+
+                // 主高光（上方椭圆，柔和）
                 using (GraphicsPath hp = new GraphicsPath())
                 {
-                    hp.AddEllipse(cx - r * 0.72f, cy - r * 0.78f, r * 0.85f, r * 0.66f);
+                    hp.AddEllipse(cx - r * 0.74f, cy - r * 0.80f, r * 0.88f, r * 0.64f);
                     using (PathGradientBrush pb = new PathGradientBrush(hp))
                     {
-                        pb.CenterColor = Color.FromArgb(120, 255, 255, 255);
+                        pb.CenterColor = black ? Color.FromArgb(82, 255, 255, 255) : Color.FromArgb(196, 255, 255, 255);
                         pb.SurroundColors = new Color[] { Color.FromArgb(0, 255, 255, 255) };
                         g.FillPath(pb, hp);
                     }
                 }
-                using (Pen rim = new Pen(sk.BlackRim, Math.Max(1f, r * 0.05f)))
+
+                // 下缘反光（环境光，让球体不显死板）
+                using (GraphicsPath hp2 = new GraphicsPath())
                 {
-                    g.DrawEllipse(rim, rc);
-                }
-                // 深色皮肤：黑子外面加一圈浅色反光环，否则黑子在深底上看不出来
-                if (sk.StoneGlow.A > 0)
-                {
-                    RectangleF rg = RectangleF.Inflate(rc, -r * 0.09f, -r * 0.09f);
-                    using (Pen glow = new Pen(sk.StoneGlow, Math.Max(1.2f, r * 0.13f)))
+                    hp2.AddEllipse(cx - r * 0.44f, cy + r * 0.30f, r * 1.10f, r * 0.58f);
+                    using (PathGradientBrush pb2 = new PathGradientBrush(hp2))
                     {
-                        g.DrawEllipse(glow, rg);
+                        pb2.CenterColor = black
+                            ? Color.FromArgb(32, 190, 214, 255)
+                            : Color.FromArgb(72, 255, 250, 236);
+                        pb2.SurroundColors = new Color[] { Color.FromArgb(0, 255, 255, 255) };
+                        g.FillPath(pb2, hp2);
                     }
                 }
+
+                // 细棕眼：仿蛤石 / 那智黑的微纹理
+                Random nr = new Random(r * 31 + (black ? 7 : 13));
+                int dots = Math.Max(24, r * 3);
+                for (int i = 0; i < dots; i++)
+                {
+                    double ang = nr.NextDouble() * Math.PI * 2;
+                    double rad = Math.Sqrt(nr.NextDouble()) * (r - 1.5f);
+                    float px = cx + (float)(Math.Cos(ang) * rad);
+                    float py = cy + (float)(Math.Sin(ang) * rad);
+                    int a = black ? (8 + nr.Next(10)) : (5 + nr.Next(8));
+                    using (SolidBrush sb = new SolidBrush(black
+                        ? Color.FromArgb(a, 255, 255, 255)
+                        : Color.FromArgb(a, 120, 108, 88)))
+                    {
+                        g.FillEllipse(sb, px - 1f, py - 1f, 1.8f, 1.8f);
+                    }
+                }
+
+                // 边缘环
+                using (Pen rim = new Pen(black ? sk.BlackRim : sk.WhiteRim, Math.Max(1f, r * 0.048f)))
+                {
+                    g.DrawEllipse(rim, cx - r + 0.6f, cy - r + 0.6f, r * 2 - 1.2f, r * 2 - 1.2f);
+                }
+                // 白子整圈薄亮边，浅底上轮廓不被吃掉
+                if (!black)
+                {
+                    using (Pen wr = new Pen(Color.FromArgb(120, 255, 255, 255), Math.Max(1f, r * 0.04f)))
+                    {
+                        g.DrawEllipse(wr, cx - r + 0.5f, cy - r + 0.5f, r * 2 - 1f, r * 2 - 1f);
+                    }
+                }
+                // 顶部亮边（模拟薄薄的抛光亮边）
+                using (Pen tl = new Pen(Color.FromArgb(black ? 90 : 150, 255, 255, 255), Math.Max(1f, r * 0.035f)))
+                {
+                    g.DrawArc(tl, cx - r + r * 0.06f, cy - r + r * 0.06f, r * 2 - r * 0.12f, r * 2 - r * 0.12f, 196f, 92f);
+                }
+                // 深色皮肤上给黑子补一圈细反光环（只在边缘露一线，不能糊成一圈灰）
+                if (black && sk.StoneGlow.A > 0)
+                {
+                    Color g0 = sk.StoneGlow;
+                    using (Pen gOut = new Pen(Color.FromArgb(Math.Max(0, g0.A / 3), g0), Math.Max(1.8f, r * 0.11f)))
+                    {
+                        g.DrawEllipse(gOut, cx - r - 1.2f, cy - r - 1.2f, r * 2 + 2.4f, r * 2 + 2.4f);
+                    }
+                    using (Pen gIn = new Pen(Color.FromArgb(Math.Min(255, g0.A + 60), g0), Math.Max(1f, r * 0.05f)))
+                    {
+                        g.DrawEllipse(gIn, cx - r - 0.4f, cy - r - 0.4f, r * 2 + 0.8f, r * 2 + 0.8f);
+                    }
+                }
+            }
+            return bmp;
+        }
+
+        /// <summary>贴一颗棋子；scale 用于落子弹跳与提子消散。</summary>
+        private void DrawStoneCached(Graphics g, float cx, float cy, float scale, int color)
+        {
+            EnsureStoneCache(cell * 0.475f);
+            Bitmap bmp = color == 1 ? stoneBmpB : stoneBmpW;
+            if (bmp == null) return;
+            float half = bmp.Width / 2f;
+            if (Math.Abs(scale - 1f) < 0.015f)
+            {
+                g.DrawImageUnscaled(bmp, (int)Math.Round(cx - half), (int)Math.Round(cy - half));
             }
             else
             {
-                using (LinearGradientBrush b = new LinearGradientBrush(
-                    new RectangleF(rc.X - 1, rc.Y - 1, rc.Width + 2, rc.Height + 2),
-                    sk.WhiteA, sk.WhiteB, 60f))
-                {
-                    b.SetSigmaBellShape(0.4f);
-                    g.FillEllipse(b, rc);
-                }
-                using (GraphicsPath hp = new GraphicsPath())
-                {
-                    hp.AddEllipse(cx - r * 0.62f, cy - r * 0.70f, r * 0.72f, r * 0.55f);
-                    using (PathGradientBrush pb = new PathGradientBrush(hp))
-                    {
-                        pb.CenterColor = Color.FromArgb(170, 255, 255, 255);
-                        pb.SurroundColors = new Color[] { Color.FromArgb(0, 255, 255, 255) };
-                        g.FillPath(pb, hp);
-                    }
-                }
-                using (Pen rim = new Pen(sk.WhiteRim, Math.Max(1f, r * 0.05f)))
-                {
-                    g.DrawEllipse(rim, rc);
-                }
+                InterpolationMode old = g.InterpolationMode;
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.DrawImage(bmp, cx - half * scale, cy - half * scale, bmp.Width * scale, bmp.Height * scale);
+                g.InterpolationMode = old;
             }
         }
 
@@ -364,62 +541,92 @@ namespace GoApp
             SkinDef sk = Skins[skin];
             if (bg == null || bgW != Width || bgH != Height) BuildBackground();
             g.DrawImageUnscaled(bg, 0, 0);
+            g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
 
             float penW = Math.Max(1f, cell * 0.045f);
             Color lineColor = sk.Grid;
             int gridEnd = 18 * cell;
 
-            g.SmoothingMode = SmoothingMode.None;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
             using (Pen pen = new Pen(lineColor, penW))
             {
                 for (int i = 0; i < 19; i++)
                 {
                     float y = originY + i * cell;
                     float x = originX + i * cell;
-                    g.DrawLine(pen, originX, y + 0.5f, originX + gridEnd, y + 0.5f);
-                    g.DrawLine(pen, x + 0.5f, originY, x + 0.5f, originY + gridEnd);
+                    g.DrawLine(pen, originX, y, originX + gridEnd, y);
+                    g.DrawLine(pen, x, originY, x, originY + gridEnd);
                 }
             }
-            // 外框加粗
+            // 外框加粗 + 内侧一道细亮线
             using (Pen border = new Pen(sk.Border, Math.Max(1.6f, cell * 0.08f)))
             {
                 g.DrawRectangle(border, originX, originY, gridEnd, gridEnd);
             }
+            using (Pen bl = new Pen(Color.FromArgb(40, 255, 255, 255), 1f))
+            {
+                g.DrawRectangle(bl, originX + penW, originY + penW, gridEnd - penW * 2, gridEnd - penW * 2);
+            }
 
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            // 星位
+            // 星位：小圆点 + 一圈极淡的光
             int[] sp = new int[] { 3, 9, 15 };
             float sr = Math.Max(2.2f, cell * 0.10f);
-            using (SolidBrush sb = new SolidBrush(sk.Star))
+            foreach (int a in sp)
             {
-                foreach (int a in sp)
-                    foreach (int b in sp)
-                        g.FillEllipse(sb, originX + a * cell - sr, originY + b * cell - sr, sr * 2, sr * 2);
+                foreach (int b in sp)
+                {
+                    float px = originX + a * cell, py = originY + b * cell;
+                    using (SolidBrush halo = new SolidBrush(Color.FromArgb(26, sk.Star)))
+                    {
+                        g.FillEllipse(halo, px - sr * 2.1f, py - sr * 2.1f, sr * 4.2f, sr * 4.2f);
+                    }
+                    using (SolidBrush sb = new SolidBrush(sk.Star))
+                    {
+                        g.FillEllipse(sb, px - sr, py - sr, sr * 2, sr * 2);
+                    }
+                }
             }
 
             if (Board != null)
             {
-                float r = cell * 0.475f;
+                // 棋子（含落子弹跳的那一颗）
                 for (int y = 0; y < 19; y++)
                 {
                     for (int x = 0; x < 19; x++)
                     {
                         int v = Board.Cells[y * 19 + x];
                         if (v == 0) continue;
-                        float rr = r;
-                        if (x == dropX && y == dropY && v == dropC) rr = r * DropScale();
-                        DrawStone(g, originX + x * cell, originY + y * cell, rr, v);
+                        float sc = 1f;
+                        if (x == dropX && y == dropY && v == dropC) sc = DropScale();
+                        DrawStoneCached(g, originX + x * cell, originY + y * cell, sc, v);
                     }
                 }
 
-                // 最后一手标记
+                // 最后一手：落子后 3 秒呼吸放大，之后留一个静态细环
                 if (Board.LastMoveX >= 0 && Board.Get(Board.LastMoveX, Board.LastMoveY) != 0)
                 {
                     float cx = originX + Board.LastMoveX * cell;
                     float cy = originY + Board.LastMoveY * cell;
-                    using (Pen mp = new Pen(Color.FromArgb(235, 72, 40), Math.Max(1.6f, cell * 0.09f)))
+                    double lt = dropT == DateTime.MinValue ? 99 : (DateTime.Now - dropT).TotalSeconds;
+                    float breathe = 1f;
+                    int la = 210;
+                    if (lt < 3.2)
                     {
-                        g.DrawEllipse(mp, cx - cell * 0.17f, cy - cell * 0.17f, cell * 0.34f, cell * 0.34f);
+                        float ph = (float)Math.Sin(lt * 6.4);
+                        breathe = 1f + 0.18f * ph;
+                        la = (int)(160 + 70 * (0.5f + 0.5f * ph));
+                    }
+                    float rad = cell * 0.19f * breathe;
+                    using (Pen mp = new Pen(Color.FromArgb(Math.Max(0, Math.Min(255, la)), 226, 74, 46), Math.Max(1.6f, cell * 0.085f)))
+                    {
+                        g.DrawEllipse(mp, cx - rad, cy - rad, rad * 2, rad * 2);
+                    }
+                    if (lt < 3.2)
+                    {
+                        using (Pen mp2 = new Pen(Color.FromArgb(60, 255, 235, 200), Math.Max(1f, cell * 0.04f)))
+                        {
+                            g.DrawEllipse(mp2, cx - rad * 1.5f, cy - rad * 1.5f, rad * 3f, rad * 3f);
+                        }
                     }
                 }
 
@@ -432,17 +639,44 @@ namespace GoApp
                         g.DrawRectangle(kp, originX + kx * cell - cell * 0.16f, originY + ky * cell - cell * 0.16f, cell * 0.32f, cell * 0.32f);
                     }
                 }
+
+                // 悬停预览：空点画半透明棋子 + 四向引导短线
+                if (HoverX >= 0 && HoverY >= 0 && HoverX < 19 && HoverY < 19 && Board.Cells[HoverY * 19 + HoverX] == 0)
+                {
+                    float hx = originX + HoverX * cell, hy = originY + HoverY * cell;
+                    float ln = cell * 0.26f, gap = cell * 0.34f;
+                    using (Pen guide = new Pen(Color.FromArgb(120, sk.Border), Math.Max(1f, cell * 0.035f)))
+                    {
+                        g.DrawLine(guide, hx - gap - ln, hy, hx - gap, hy);
+                        g.DrawLine(guide, hx + gap, hy, hx + gap + ln, hy);
+                        g.DrawLine(guide, hx, hy - gap - ln, hx, hy - gap);
+                        g.DrawLine(guide, hx, hy + gap, hx, hy + gap + ln);
+                    }
+                    EnsureStoneCache(cell * 0.475f);
+                    Bitmap gbmp = NextColor == 1 ? stoneBmpB : (NextColor == 2 ? stoneBmpW : null);
+                    if (gbmp != null)
+                    {
+                        ImageAttributes ia = new ImageAttributes();
+                        ColorMatrix cm = new ColorMatrix();
+                        cm.Matrix33 = 0.34f;
+                        ia.SetColorMatrix(cm);
+                        g.DrawImage(gbmp,
+                            new Rectangle((int)(hx - gbmp.Width / 2f), (int)(hy - gbmp.Height / 2f), gbmp.Width, gbmp.Height),
+                            0, 0, gbmp.Width, gbmp.Height, GraphicsUnit.Pixel, ia);
+                        ia.Dispose();
+                    }
+                }
             }
 
             // 坐标
-            float fs = Math.Max(7.5f, cell * 0.34f);
+            float fs = Math.Max(7.5f, cell * 0.32f);
             using (Font f = new Font("Microsoft YaHei", fs, FontStyle.Regular, GraphicsUnit.Pixel))
-            using (SolidBrush tb = new SolidBrush(sk.Label))
+            using (SolidBrush tb = new SolidBrush(Color.FromArgb(200, sk.Label)))
             {
-                string cols = "ABCDEFGHJKLMNOPQRST";
+                colsBuffer = "ABCDEFGHJKLMNOPQRST";
                 for (int i = 0; i < 19; i++)
                 {
-                    string s = cols[i].ToString();
+                    string s = colsBuffer[i].ToString();
                     SizeF sz = g.MeasureString(s, f);
                     g.DrawString(s, f, tb, originX + i * cell - sz.Width / 2, originY + gridEnd + cell * 0.20f);
                     string n = (19 - i).ToString();
@@ -464,6 +698,8 @@ namespace GoApp
                 DrawFx(g);
             }
         }
+
+        private static string colsBuffer = "ABCDEFGHJKLMNOPQRST";
 
         // ================= 特效接口 =================
 
@@ -609,7 +845,8 @@ namespace GoApp
         {
             if (sparks.Count > 0 || ghosts.Count > 0) return true;
             if (bannerText != null && (DateTime.Now - bannerT).TotalSeconds < bannerHold + 0.7) return true;
-            if (dropT != DateTime.MinValue && (DateTime.Now - dropT).TotalSeconds < 0.7) return true;
+            // 落子后的呼吸环要播满 3.2 秒
+            if (dropT != DateTime.MinValue && (DateTime.Now - dropT).TotalSeconds < 3.4) return true;
             if (fxWinT != DateTime.MinValue && (DateTime.Now - fxWinT).TotalSeconds < 5.0) return true;
             return false;
         }
@@ -774,7 +1011,7 @@ namespace GoApp
                     Rectangle box = new Rectangle(pad, (int)y, Width - pad * 2, (int)h);
 
                     using (LinearGradientBrush lg = new LinearGradientBrush(box,
-                        Color.FromArgb(236, 26, 22, 16), Color.FromArgb(236, 54, 44, 26), 30f))
+                        Color.FromArgb(238, 24, 20, 16), Color.FromArgb(238, 56, 44, 26), 30f))
                     {
                         g.FillRectangle(lg, box);
                     }

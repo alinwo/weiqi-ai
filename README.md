@@ -40,7 +40,7 @@ watched online. Also works well as a first opponent for kids — full games, no 
 | Precise scoring | Territory ownership and dead stones marked directly on the board |
 | Undo / pass / estimate | Take back a move, skip a turn, check who is ahead |
 | Ladder rating | Every game updates your rating, rank and badges |
-| 3 board skins | Beech / dark jade / celadon |
+| 4 board skins | Beech / dark jade / celadon / deep sea night |
 | Music & SFX | 21 self-made sound effects plus background music |
 | Auto-resume | Unfinished games are saved and restored next launch |
 | Cartoon avatars | Every dialog has a hand-drawn character (assets in `avatar/`) |
@@ -57,7 +57,7 @@ Grab the latest build from [Releases](https://github.com/alinwo/weiqi-ai/release
 
 | File | Size | Contents |
 | --- | --- | --- |
-| `weiqi-ai-v2.10-single.exe` | ~102 MB | **Single-file build (recommended)** — one exe with KataGo, weights, sounds, avatars |
+| `weiqi-ai-v2.11-single.exe` | ~102 MB | **Single-file build (recommended)** — one exe with KataGo, weights, sounds, avatars |
 
 The single-file build needs no unzipping: just double-click it. On first run it prepares its
 components in `%LOCALAPPDATA%\WeiqiAI` (~5 s, progress bar shown); ratings and settings live in
@@ -152,4 +152,4 @@ See [第三方说明.txt](第三方说明.txt).
 
 ---
 
-Version **v2.10** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)
+Version **v2.11** · December 2026 · Full development log in [DEVELOPMENT.md](DEVELOPMENT.md)

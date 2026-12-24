@@ -56,7 +56,7 @@
 
 | 파일 | 크기 | 내용 |
 | --- | --- | --- |
-| `weiqi-ai-v2.10-single.exe` | 약 102 MB | **단일 파일 버전(권장)**: KataGo, 가중치, 효과음, 아바타가 든 exe 하나 |
+| `weiqi-ai-v2.11-single.exe` | 약 102 MB | **단일 파일 버전(권장)**: KataGo, 가중치, 효과음, 아바타가 든 exe 하나 |
 
 단일 파일 버전은 압축을 풀 필요 없이 더블클릭하면 됩니다. 첫 실행 때
 `%LOCALAPPDATA%\WeiqiAI`에 구성 요소를 풀고(약 5초, 진행 표시줄), 전적과 설정은
@@ -153,4 +153,4 @@ KataGo 엔진과 신경망 가중치는 MIT / CC0 라이선스로 배포됩니�
 
 ---
 
-버전 **v2.10** · 2026년 12월 · 개발 기록은 [DEVELOPMENT.md](DEVELOPMENT.md)
+버전 **v2.11** · 2026년 12월 · 개발 기록은 [DEVELOPMENT.md](DEVELOPMENT.md)
